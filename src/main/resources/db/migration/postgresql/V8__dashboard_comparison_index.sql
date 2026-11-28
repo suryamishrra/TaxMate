@@ -1,0 +1,1 @@
+CREATE INDEX IF NOT EXISTS idx_tax_calc_comparison_candidates ON saved_tax_calculations (user_id, financial_year, regime, rule_version, source, gross_income, salary_income, input_deductions, created_at DESC, id DESC);

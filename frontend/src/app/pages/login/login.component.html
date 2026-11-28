@@ -1,0 +1,99 @@
+<div class="login-page">
+
+  <div class="login-card">
+
+    <div class="brand-panel">
+
+      <div class="brand">
+        <div class="brand-icon">₹</div>
+
+        <div>
+          <div class="brand-name">TaxMate</div>
+          <div class="brand-subtitle">
+            Smart Tax Compliance & Optimization
+          </div>
+        </div>
+      </div>
+
+      <div class="illustration">
+
+        <div class="rupee">₹</div>
+
+        <div class="document">
+          <div class="document-title"></div>
+          <div class="document-line"></div>
+          <div class="document-line"></div>
+          <div class="document-line short"></div>
+          <div class="check">✓</div>
+        </div>
+
+        <div class="tax">TAX</div>
+
+      </div>
+
+      <div class="tagline">
+        "Smart today, stress-free tomorrow."
+      </div>
+
+    </div>
+
+    <div class="form-panel">
+
+      <div class="form-box">
+
+        <div class="welcome">
+          <h1>Welcome Back!</h1>
+          <p>Login to your account</p>
+        </div>
+
+        <form (ngSubmit)="login()">
+
+          <label>Email</label>
+
+          <input
+            type="email"
+            name="email"
+            [(ngModel)]="email"
+            placeholder="you@example.com"
+            required
+          />
+
+          <label>Password</label>
+
+          <input
+            type="password"
+            name="password"
+            [(ngModel)]="password"
+            placeholder="••••••••••"
+            required
+          />
+
+          <div class="options">
+
+            <label class="remember">
+              <input type="checkbox">
+              Remember me
+            </label>
+
+            <a href="#">Forgot Password?</a>
+
+          </div>
+
+          <button type="submit">
+            Login
+          </button>
+
+        </form>
+
+        <div class="signup">
+          Don't have an account?
+          <a routerLink="/signup">Sign Up</a>
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

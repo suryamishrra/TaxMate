@@ -1,0 +1,11 @@
+{
+  "model": "qwen2.5:0.5b",
+  "question": "What is the kite maker name?",
+  "evidence": "The paper kite is blue. The maker name is not known.",
+  "raw": "{\"status\":\"ANSWERED\",\"claims\":[{\"text\":\"The kite maker name is not known\",\"evidence_ids\":[\"fixture\"]},{\"text\":\"The kite maker name is not known\",\"evidence_ids\":[\"fixture\"]},{\"text\":\"The kite maker name is not known\",\"evidence_ids\":[\"fixture\"]},{\"text\":\"The kite maker name is not known\",\"evidence_ids\":[\"fixture\"]},{\"text\":\"The kite maker name is not known\",\"evidence_ids\":[\"fixture\"]},{\"text\":\"The kite maker name is not known\",\"evidence_ids\":[\"fixture\"]},{\"text\":\"The kite maker name is not known\",\"evidence_ids\":[\"fixture\"]},{\"text\":\"The kite maker name is not known\",\"evidence_ids\":[\"fixture\"]},{\"text\":\"The kite maker name is not known\",\"evidence_ids\":[\"fixture\"]},{\"text\":\"The kite maker name is not known\",\"evidence_ids\":[\"fixture\"]},{\"text\":\"The kite maker name is not known\",\"evidence_ids\":[\"fixture\"]},{\"text\":\"The kite maker name is not known\",\"evidence_ids\":[\"fixture\"]},{\"text\":\"The kite maker name is not known\",\"evidence_ids\":[\"fixture\"]},{\"text\":\"The kite maker name is not known\",\"evidence_ids\":[\"fixture\"]},{\"text\":\"The kite maker name is not known\",\"evidence_ids\":[\"fixture\"]},{\"text\":\"The kite maker name is not known\",\"evidence_ids\":[\"fixture\"]},{\"text\":\"The kite maker name is not known\",\"evidence_ids\":[\"fixture\"]},{\"text\":\"The kite maker name is not known\",\"evidence_ids\":[\"fixture\"]},{\"text\":\"The kite maker name is not known\",\"evidence_ids\":[\"fixture\"]},{\"text\":\"The kite maker name is not known\",\"evidence_ids\":[\"fixture\"]},{\"text\":\"The kite maker name is not known\",\"evidence_ids\":[\"fixture\"]},{\"text\":\"The kite maker name is not known\",\"evidence_ids\":[\"fixture\"]},{\"text\":\"The kite maker name is not known\",\"evidence_ids\":[\"fixture\"]},{\"",
+  "result": {
+    "status": "invalid_grounded_response"
+  },
+  "latency_seconds": 3.313,
+  "note": "Provider-only synthetic probe; deterministic gate would normally block this question."
+}

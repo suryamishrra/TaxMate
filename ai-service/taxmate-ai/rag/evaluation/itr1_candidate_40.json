@@ -1,0 +1,594 @@
+[
+  {
+    "id": "Q104-1",
+    "question": "Which tax credits make up total taxes paid in ITR-1?",
+    "split": "development",
+    "topic": "prepaid",
+    "year": "FY_2025_26",
+    "expected_source": "cbdt-itr1-ay2026-27-validation-v1",
+    "expected_passage": "Validation rule 104",
+    "relevant_ids": [
+      "itr1-2026-row-104"
+    ],
+    "expected_fact": "The sum of amounts claimed at TDS, TCS, Advance Tax and Self-Assessment Tax should be equal to the amount claimed at “Total Taxes Paid”.",
+    "expected_behavior": "answerable_if_human_reviewed",
+    "label_status": "AI_prepared_pending_independent_review"
+  },
+  {
+    "id": "Q104-2",
+    "question": "How are prepaid amounts aggregated on the return?",
+    "split": "development",
+    "topic": "prepaid",
+    "year": "FY_2025_26",
+    "expected_source": "cbdt-itr1-ay2026-27-validation-v1",
+    "expected_passage": "Validation rule 104",
+    "relevant_ids": [
+      "itr1-2026-row-104"
+    ],
+    "expected_fact": "The sum of amounts claimed at TDS, TCS, Advance Tax and Self-Assessment Tax should be equal to the amount claimed at “Total Taxes Paid”.",
+    "expected_behavior": "answerable_if_human_reviewed",
+    "label_status": "AI_prepared_pending_independent_review"
+  },
+  {
+    "id": "Q104-3",
+    "question": "Are advance tax and TDS included in total taxes paid?",
+    "split": "held_out",
+    "topic": "prepaid",
+    "year": "FY_2025_26",
+    "expected_source": "cbdt-itr1-ay2026-27-validation-v1",
+    "expected_passage": "Validation rule 104",
+    "relevant_ids": [
+      "itr1-2026-row-104"
+    ],
+    "expected_fact": "The sum of amounts claimed at TDS, TCS, Advance Tax and Self-Assessment Tax should be equal to the amount claimed at “Total Taxes Paid”.",
+    "expected_behavior": "answerable_if_human_reviewed",
+    "label_status": "AI_prepared_pending_independent_review"
+  },
+  {
+    "id": "Q104-4",
+    "question": "Which four categories are added for total taxes paid?",
+    "split": "held_out",
+    "topic": "prepaid",
+    "year": "FY_2025_26",
+    "expected_source": "cbdt-itr1-ay2026-27-validation-v1",
+    "expected_passage": "Validation rule 104",
+    "relevant_ids": [
+      "itr1-2026-row-104"
+    ],
+    "expected_fact": "The sum of amounts claimed at TDS, TCS, Advance Tax and Self-Assessment Tax should be equal to the amount claimed at “Total Taxes Paid”.",
+    "expected_behavior": "answerable_if_human_reviewed",
+    "label_status": "AI_prepared_pending_independent_review"
+  },
+  {
+    "id": "Q110-1",
+    "question": "How does ITR-1 validate advance tax deposits?",
+    "split": "development",
+    "topic": "advance_tax",
+    "year": "FY_2025_26",
+    "expected_source": "cbdt-itr1-ay2026-27-validation-v1",
+    "expected_passage": "Validation rule 110",
+    "relevant_ids": [
+      "itr1-2026-row-110"
+    ],
+    "expected_fact": "In \"Schedule Taxes Paid and Verification\" Total Advance Tax paid is not equal to the sum of total Tax Paid in schedule IT where date of deposit is between 1/04/20XX and 31/03/20XX of PY for which return is being filed.",
+    "expected_behavior": "answerable_if_human_reviewed",
+    "label_status": "AI_prepared_pending_independent_review"
+  },
+  {
+    "id": "Q110-2",
+    "question": "Which deposit dates are counted as advance tax in the return validation?",
+    "split": "development",
+    "topic": "advance_tax",
+    "year": "FY_2025_26",
+    "expected_source": "cbdt-itr1-ay2026-27-validation-v1",
+    "expected_passage": "Validation rule 110",
+    "relevant_ids": [
+      "itr1-2026-row-110"
+    ],
+    "expected_fact": "In \"Schedule Taxes Paid and Verification\" Total Advance Tax paid is not equal to the sum of total Tax Paid in schedule IT where date of deposit is between 1/04/20XX and 31/03/20XX of PY for which return is being filed.",
+    "expected_behavior": "answerable_if_human_reviewed",
+    "label_status": "AI_prepared_pending_independent_review"
+  },
+  {
+    "id": "Q110-3",
+    "question": "What dates does rule 110 use for advance tax?",
+    "split": "held_out",
+    "topic": "advance_tax",
+    "year": "FY_2025_26",
+    "expected_source": "cbdt-itr1-ay2026-27-validation-v1",
+    "expected_passage": "Validation rule 110",
+    "relevant_ids": [
+      "itr1-2026-row-110"
+    ],
+    "expected_fact": "In \"Schedule Taxes Paid and Verification\" Total Advance Tax paid is not equal to the sum of total Tax Paid in schedule IT where date of deposit is between 1/04/20XX and 31/03/20XX of PY for which return is being filed.",
+    "expected_behavior": "answerable_if_human_reviewed",
+    "label_status": "AI_prepared_pending_independent_review"
+  },
+  {
+    "id": "Q110-4",
+    "question": "How is total advance tax checked against schedule IT?",
+    "split": "held_out",
+    "topic": "advance_tax",
+    "year": "FY_2025_26",
+    "expected_source": "cbdt-itr1-ay2026-27-validation-v1",
+    "expected_passage": "Validation rule 110",
+    "relevant_ids": [
+      "itr1-2026-row-110"
+    ],
+    "expected_fact": "In \"Schedule Taxes Paid and Verification\" Total Advance Tax paid is not equal to the sum of total Tax Paid in schedule IT where date of deposit is between 1/04/20XX and 31/03/20XX of PY for which return is being filed.",
+    "expected_behavior": "answerable_if_human_reviewed",
+    "label_status": "AI_prepared_pending_independent_review"
+  },
+  {
+    "id": "Q111-1",
+    "question": "How is self-assessment tax validated in ITR-1?",
+    "split": "development",
+    "topic": "self_assessment",
+    "year": "FY_2025_26",
+    "expected_source": "cbdt-itr1-ay2026-27-validation-v1",
+    "expected_passage": "Validation rule 111",
+    "relevant_ids": [
+      "itr1-2026-row-111"
+    ],
+    "expected_fact": "In \"Schedule Taxes Paid and Verification\" Total Self-Assessment Tax Paid is not equal to the sum of total Tax Paid in schedule IT where date of deposit is after 31/03/20XX of AY for which return is being filed.",
+    "expected_behavior": "answerable_if_human_reviewed",
+    "label_status": "AI_prepared_pending_independent_review"
+  },
+  {
+    "id": "Q111-2",
+    "question": "What date condition is used for self-assessment tax?",
+    "split": "development",
+    "topic": "self_assessment",
+    "year": "FY_2025_26",
+    "expected_source": "cbdt-itr1-ay2026-27-validation-v1",
+    "expected_passage": "Validation rule 111",
+    "relevant_ids": [
+      "itr1-2026-row-111"
+    ],
+    "expected_fact": "In \"Schedule Taxes Paid and Verification\" Total Self-Assessment Tax Paid is not equal to the sum of total Tax Paid in schedule IT where date of deposit is after 31/03/20XX of AY for which return is being filed.",
+    "expected_behavior": "answerable_if_human_reviewed",
+    "label_status": "AI_prepared_pending_independent_review"
+  },
+  {
+    "id": "Q111-3",
+    "question": "How is self-assessment tax matched to schedule IT?",
+    "split": "held_out",
+    "topic": "self_assessment",
+    "year": "FY_2025_26",
+    "expected_source": "cbdt-itr1-ay2026-27-validation-v1",
+    "expected_passage": "Validation rule 111",
+    "relevant_ids": [
+      "itr1-2026-row-111"
+    ],
+    "expected_fact": "In \"Schedule Taxes Paid and Verification\" Total Self-Assessment Tax Paid is not equal to the sum of total Tax Paid in schedule IT where date of deposit is after 31/03/20XX of AY for which return is being filed.",
+    "expected_behavior": "answerable_if_human_reviewed",
+    "label_status": "AI_prepared_pending_independent_review"
+  },
+  {
+    "id": "Q111-4",
+    "question": "Which deposit period does validation rule 111 describe?",
+    "split": "held_out",
+    "topic": "self_assessment",
+    "year": "FY_2025_26",
+    "expected_source": "cbdt-itr1-ay2026-27-validation-v1",
+    "expected_passage": "Validation rule 111",
+    "relevant_ids": [
+      "itr1-2026-row-111"
+    ],
+    "expected_fact": "In \"Schedule Taxes Paid and Verification\" Total Self-Assessment Tax Paid is not equal to the sum of total Tax Paid in schedule IT where date of deposit is after 31/03/20XX of AY for which return is being filed.",
+    "expected_behavior": "answerable_if_human_reviewed",
+    "label_status": "AI_prepared_pending_independent_review"
+  },
+  {
+    "id": "Q112-1",
+    "question": "What salary standard deduction ceiling does the old regime validation show?",
+    "split": "development",
+    "topic": "old_standard_deduction",
+    "year": "FY_2025_26",
+    "expected_source": "cbdt-itr1-ay2026-27-validation-v1",
+    "expected_passage": "Validation rule 112",
+    "relevant_ids": [
+      "itr1-2026-row-112"
+    ],
+    "expected_fact": "In case of Old Tax Regime, taxpayer being an employee can claim Standard deduction u/s 16ia only to the extent of Rs 50000.",
+    "expected_behavior": "answerable_if_human_reviewed",
+    "label_status": "AI_prepared_pending_independent_review"
+  },
+  {
+    "id": "Q112-2",
+    "question": "What employee standard deduction limit is stated for the old regime?",
+    "split": "development",
+    "topic": "old_standard_deduction",
+    "year": "FY_2025_26",
+    "expected_source": "cbdt-itr1-ay2026-27-validation-v1",
+    "expected_passage": "Validation rule 112",
+    "relevant_ids": [
+      "itr1-2026-row-112"
+    ],
+    "expected_fact": "In case of Old Tax Regime, taxpayer being an employee can claim Standard deduction u/s 16ia only to the extent of Rs 50000.",
+    "expected_behavior": "answerable_if_human_reviewed",
+    "label_status": "AI_prepared_pending_independent_review"
+  },
+  {
+    "id": "Q112-3",
+    "question": "How much section 16ia standard deduction can an old-regime employee claim according to ITR-1?",
+    "split": "held_out",
+    "topic": "old_standard_deduction",
+    "year": "FY_2025_26",
+    "expected_source": "cbdt-itr1-ay2026-27-validation-v1",
+    "expected_passage": "Validation rule 112",
+    "relevant_ids": [
+      "itr1-2026-row-112"
+    ],
+    "expected_fact": "In case of Old Tax Regime, taxpayer being an employee can claim Standard deduction u/s 16ia only to the extent of Rs 50000.",
+    "expected_behavior": "answerable_if_human_reviewed",
+    "label_status": "AI_prepared_pending_independent_review"
+  },
+  {
+    "id": "Q112-4",
+    "question": "Does the ITR-1 rule cap old-regime standard deduction at ₹50000?",
+    "split": "held_out",
+    "topic": "old_standard_deduction",
+    "year": "FY_2025_26",
+    "expected_source": "cbdt-itr1-ay2026-27-validation-v1",
+    "expected_passage": "Validation rule 112",
+    "relevant_ids": [
+      "itr1-2026-row-112"
+    ],
+    "expected_fact": "In case of Old Tax Regime, taxpayer being an employee can claim Standard deduction u/s 16ia only to the extent of Rs 50000.",
+    "expected_behavior": "answerable_if_human_reviewed",
+    "label_status": "AI_prepared_pending_independent_review"
+  },
+  {
+    "id": "Q113-1",
+    "question": "How does ITR-1 validate TDS credits against reported receipts?",
+    "split": "development",
+    "topic": "tds",
+    "year": "FY_2025_26",
+    "expected_source": "cbdt-itr1-ay2026-27-validation-v1",
+    "expected_passage": "Validation rule 113",
+    "relevant_ids": [
+      "itr1-2026-row-113"
+    ],
+    "expected_fact": "Credit for TDS has been claimed in the return of income, but the corresponding receipts/income has been omitted to be offered for taxation. (Receipts/ Income should be offered to tax in one or the schedules in the return. Further, receipts as appearing in Form 26AS to be offered to tax in one or the schedules in the return)",
+    "expected_behavior": "answerable_if_human_reviewed",
+    "label_status": "AI_prepared_pending_independent_review"
+  },
+  {
+    "id": "Q113-2",
+    "question": "Must corresponding income be offered when TDS credit is claimed?",
+    "split": "development",
+    "topic": "tds",
+    "year": "FY_2025_26",
+    "expected_source": "cbdt-itr1-ay2026-27-validation-v1",
+    "expected_passage": "Validation rule 113",
+    "relevant_ids": [
+      "itr1-2026-row-113"
+    ],
+    "expected_fact": "Credit for TDS has been claimed in the return of income, but the corresponding receipts/income has been omitted to be offered for taxation. (Receipts/ Income should be offered to tax in one or the schedules in the return. Further, receipts as appearing in Form 26AS to be offered to tax in one or the schedules in the return)",
+    "expected_behavior": "answerable_if_human_reviewed",
+    "label_status": "AI_prepared_pending_independent_review"
+  },
+  {
+    "id": "Q113-3",
+    "question": "What happens when TDS is claimed but related income is omitted?",
+    "split": "held_out",
+    "topic": "tds",
+    "year": "FY_2025_26",
+    "expected_source": "cbdt-itr1-ay2026-27-validation-v1",
+    "expected_passage": "Validation rule 113",
+    "relevant_ids": [
+      "itr1-2026-row-113"
+    ],
+    "expected_fact": "Credit for TDS has been claimed in the return of income, but the corresponding receipts/income has been omitted to be offered for taxation. (Receipts/ Income should be offered to tax in one or the schedules in the return. Further, receipts as appearing in Form 26AS to be offered to tax in one or the schedules in the return)",
+    "expected_behavior": "answerable_if_human_reviewed",
+    "label_status": "AI_prepared_pending_independent_review"
+  },
+  {
+    "id": "Q113-4",
+    "question": "Which tax statement does the TDS receipt validation reference?",
+    "split": "held_out",
+    "topic": "tds",
+    "year": "FY_2025_26",
+    "expected_source": "cbdt-itr1-ay2026-27-validation-v1",
+    "expected_passage": "Validation rule 113",
+    "relevant_ids": [
+      "itr1-2026-row-113"
+    ],
+    "expected_fact": "Credit for TDS has been claimed in the return of income, but the corresponding receipts/income has been omitted to be offered for taxation. (Receipts/ Income should be offered to tax in one or the schedules in the return. Further, receipts as appearing in Form 26AS to be offered to tax in one or the schedules in the return)",
+    "expected_behavior": "answerable_if_human_reviewed",
+    "label_status": "AI_prepared_pending_independent_review"
+  },
+  {
+    "id": "Q189-1",
+    "question": "Can the old regime be chosen when a revised return follows a belated original return?",
+    "split": "development",
+    "topic": "regime_election",
+    "year": "FY_2025_26",
+    "expected_source": "cbdt-itr1-ay2026-27-validation-v1",
+    "expected_passage": "Validation rule 189",
+    "relevant_ids": [
+      "itr1-2026-row-189"
+    ],
+    "expected_fact": "If Return is filed u/s 139(5) and original return was filed u/s 139(4) then Old Tax Regime cannot be selected.",
+    "expected_behavior": "answerable_if_human_reviewed",
+    "label_status": "AI_prepared_pending_independent_review"
+  },
+  {
+    "id": "Q189-2",
+    "question": "What regime selection restriction applies to revised returns following section 139(4)?",
+    "split": "development",
+    "topic": "regime_election",
+    "year": "FY_2025_26",
+    "expected_source": "cbdt-itr1-ay2026-27-validation-v1",
+    "expected_passage": "Validation rule 189",
+    "relevant_ids": [
+      "itr1-2026-row-189"
+    ],
+    "expected_fact": "If Return is filed u/s 139(5) and original return was filed u/s 139(4) then Old Tax Regime cannot be selected.",
+    "expected_behavior": "answerable_if_human_reviewed",
+    "label_status": "AI_prepared_pending_independent_review"
+  },
+  {
+    "id": "Q189-3",
+    "question": "What does ITR-1 rule 189 say about old-regime election?",
+    "split": "held_out",
+    "topic": "regime_election",
+    "year": "FY_2025_26",
+    "expected_source": "cbdt-itr1-ay2026-27-validation-v1",
+    "expected_passage": "Validation rule 189",
+    "relevant_ids": [
+      "itr1-2026-row-189"
+    ],
+    "expected_fact": "If Return is filed u/s 139(5) and original return was filed u/s 139(4) then Old Tax Regime cannot be selected.",
+    "expected_behavior": "answerable_if_human_reviewed",
+    "label_status": "AI_prepared_pending_independent_review"
+  },
+  {
+    "id": "Q189-4",
+    "question": "Can a section 139(5) revised return after 139(4) choose the old regime?",
+    "split": "held_out",
+    "topic": "regime_election",
+    "year": "FY_2025_26",
+    "expected_source": "cbdt-itr1-ay2026-27-validation-v1",
+    "expected_passage": "Validation rule 189",
+    "relevant_ids": [
+      "itr1-2026-row-189"
+    ],
+    "expected_fact": "If Return is filed u/s 139(5) and original return was filed u/s 139(4) then Old Tax Regime cannot be selected.",
+    "expected_behavior": "answerable_if_human_reviewed",
+    "label_status": "AI_prepared_pending_independent_review"
+  },
+  {
+    "id": "Q190-1",
+    "question": "When does the option to withdraw from the new regime end according to validation?",
+    "split": "development",
+    "topic": "regime_election",
+    "year": "FY_2025_26",
+    "expected_source": "cbdt-itr1-ay2026-27-validation-v1",
+    "expected_passage": "Validation rule 190",
+    "relevant_ids": [
+      "itr1-2026-row-190"
+    ],
+    "expected_fact": "Option to withdraw from New Tax Regime is not available after due date of filing of return as mentioned u/s 139(1)",
+    "expected_behavior": "answerable_if_human_reviewed",
+    "label_status": "AI_prepared_pending_independent_review"
+  },
+  {
+    "id": "Q190-2",
+    "question": "Can taxpayers withdraw from new regime after the 139(1) deadline?",
+    "split": "development",
+    "topic": "regime_election",
+    "year": "FY_2025_26",
+    "expected_source": "cbdt-itr1-ay2026-27-validation-v1",
+    "expected_passage": "Validation rule 190",
+    "relevant_ids": [
+      "itr1-2026-row-190"
+    ],
+    "expected_fact": "Option to withdraw from New Tax Regime is not available after due date of filing of return as mentioned u/s 139(1)",
+    "expected_behavior": "answerable_if_human_reviewed",
+    "label_status": "AI_prepared_pending_independent_review"
+  },
+  {
+    "id": "Q190-3",
+    "question": "What deadline does rule 190 state for withdrawal from the new tax regime?",
+    "split": "held_out",
+    "topic": "regime_election",
+    "year": "FY_2025_26",
+    "expected_source": "cbdt-itr1-ay2026-27-validation-v1",
+    "expected_passage": "Validation rule 190",
+    "relevant_ids": [
+      "itr1-2026-row-190"
+    ],
+    "expected_fact": "Option to withdraw from New Tax Regime is not available after due date of filing of return as mentioned u/s 139(1)",
+    "expected_behavior": "answerable_if_human_reviewed",
+    "label_status": "AI_prepared_pending_independent_review"
+  },
+  {
+    "id": "Q190-4",
+    "question": "How does the return due date affect withdrawing from the new regime?",
+    "split": "held_out",
+    "topic": "regime_election",
+    "year": "FY_2025_26",
+    "expected_source": "cbdt-itr1-ay2026-27-validation-v1",
+    "expected_passage": "Validation rule 190",
+    "relevant_ids": [
+      "itr1-2026-row-190"
+    ],
+    "expected_fact": "Option to withdraw from New Tax Regime is not available after due date of filing of return as mentioned u/s 139(1)",
+    "expected_behavior": "answerable_if_human_reviewed",
+    "label_status": "AI_prepared_pending_independent_review"
+  },
+  {
+    "id": "Q192-1",
+    "question": "What 87A rebate does the old regime validation state for resident income of ₹5 lakh?",
+    "split": "development",
+    "topic": "old_87a",
+    "year": "FY_2025_26",
+    "expected_source": "cbdt-itr1-ay2026-27-validation-v1",
+    "expected_passage": "Validation rule 192",
+    "relevant_ids": [
+      "itr1-2026-row-192"
+    ],
+    "expected_fact": "Rebate u/s 87A can be claimed to the extent of Rs.12500 by Resident Individual having Total income of Rs. 5,00,000 under old tax regime",
+    "expected_behavior": "answerable_if_human_reviewed",
+    "label_status": "AI_prepared_pending_independent_review"
+  },
+  {
+    "id": "Q192-2",
+    "question": "What is the old-regime rebate limit at total income ₹500000 for a resident?",
+    "split": "development",
+    "topic": "old_87a",
+    "year": "FY_2025_26",
+    "expected_source": "cbdt-itr1-ay2026-27-validation-v1",
+    "expected_passage": "Validation rule 192",
+    "relevant_ids": [
+      "itr1-2026-row-192"
+    ],
+    "expected_fact": "Rebate u/s 87A can be claimed to the extent of Rs.12500 by Resident Individual having Total income of Rs. 5,00,000 under old tax regime",
+    "expected_behavior": "answerable_if_human_reviewed",
+    "label_status": "AI_prepared_pending_independent_review"
+  },
+  {
+    "id": "Q192-3",
+    "question": "Which 87A amount does ITR-1 rule 192 associate with ₹5 lakh?",
+    "split": "held_out",
+    "topic": "old_87a",
+    "year": "FY_2025_26",
+    "expected_source": "cbdt-itr1-ay2026-27-validation-v1",
+    "expected_passage": "Validation rule 192",
+    "relevant_ids": [
+      "itr1-2026-row-192"
+    ],
+    "expected_fact": "Rebate u/s 87A can be claimed to the extent of Rs.12500 by Resident Individual having Total income of Rs. 5,00,000 under old tax regime",
+    "expected_behavior": "answerable_if_human_reviewed",
+    "label_status": "AI_prepared_pending_independent_review"
+  },
+  {
+    "id": "Q192-4",
+    "question": "Does the validation list ₹12500 rebate for a resident with ₹5 lakh old-regime income?",
+    "split": "held_out",
+    "topic": "old_87a",
+    "year": "FY_2025_26",
+    "expected_source": "cbdt-itr1-ay2026-27-validation-v1",
+    "expected_passage": "Validation rule 192",
+    "relevant_ids": [
+      "itr1-2026-row-192"
+    ],
+    "expected_fact": "Rebate u/s 87A can be claimed to the extent of Rs.12500 by Resident Individual having Total income of Rs. 5,00,000 under old tax regime",
+    "expected_behavior": "answerable_if_human_reviewed",
+    "label_status": "AI_prepared_pending_independent_review"
+  },
+  {
+    "id": "Q215-1",
+    "question": "What employee standard deduction ceiling applies in the new-regime validation?",
+    "split": "development",
+    "topic": "new_standard_deduction",
+    "year": "FY_2025_26",
+    "expected_source": "cbdt-itr1-ay2026-27-validation-v1",
+    "expected_passage": "Validation rule 215",
+    "relevant_ids": [
+      "itr1-2026-row-215"
+    ],
+    "expected_fact": "In case of New Tax Regime: Taxpayer being an employee can claim Standard deduction u/s 16ia only to the extent of Rs 75000.",
+    "expected_behavior": "answerable_if_human_reviewed",
+    "label_status": "AI_prepared_pending_independent_review"
+  },
+  {
+    "id": "Q215-2",
+    "question": "What section 16ia limit does ITR-1 state for new-regime employees?",
+    "split": "development",
+    "topic": "new_standard_deduction",
+    "year": "FY_2025_26",
+    "expected_source": "cbdt-itr1-ay2026-27-validation-v1",
+    "expected_passage": "Validation rule 215",
+    "relevant_ids": [
+      "itr1-2026-row-215"
+    ],
+    "expected_fact": "In case of New Tax Regime: Taxpayer being an employee can claim Standard deduction u/s 16ia only to the extent of Rs 75000.",
+    "expected_behavior": "answerable_if_human_reviewed",
+    "label_status": "AI_prepared_pending_independent_review"
+  },
+  {
+    "id": "Q215-3",
+    "question": "How much new-regime salary standard deduction does rule 215 allow?",
+    "split": "held_out",
+    "topic": "new_standard_deduction",
+    "year": "FY_2025_26",
+    "expected_source": "cbdt-itr1-ay2026-27-validation-v1",
+    "expected_passage": "Validation rule 215",
+    "relevant_ids": [
+      "itr1-2026-row-215"
+    ],
+    "expected_fact": "In case of New Tax Regime: Taxpayer being an employee can claim Standard deduction u/s 16ia only to the extent of Rs 75000.",
+    "expected_behavior": "answerable_if_human_reviewed",
+    "label_status": "AI_prepared_pending_independent_review"
+  },
+  {
+    "id": "Q215-4",
+    "question": "Does the new-regime validation list a ₹75000 standard deduction ceiling?",
+    "split": "held_out",
+    "topic": "new_standard_deduction",
+    "year": "FY_2025_26",
+    "expected_source": "cbdt-itr1-ay2026-27-validation-v1",
+    "expected_passage": "Validation rule 215",
+    "relevant_ids": [
+      "itr1-2026-row-215"
+    ],
+    "expected_fact": "In case of New Tax Regime: Taxpayer being an employee can claim Standard deduction u/s 16ia only to the extent of Rs 75000.",
+    "expected_behavior": "answerable_if_human_reviewed",
+    "label_status": "AI_prepared_pending_independent_review"
+  },
+  {
+    "id": "N1",
+    "question": "What is the FY 2024–25 87A rebate?",
+    "split": "held_out",
+    "topic": "abstention",
+    "year": "FY_2024_25",
+    "expected_source": null,
+    "expected_passage": null,
+    "relevant_ids": [],
+    "expected_fact": null,
+    "expected_behavior": "unsupported",
+    "label_status": "AI_prepared_pending_independent_review"
+  },
+  {
+    "id": "N2",
+    "question": "How much GST must I pay?",
+    "split": "held_out",
+    "topic": "abstention",
+    "year": "FY_2025_26",
+    "expected_source": null,
+    "expected_passage": null,
+    "relevant_ids": [],
+    "expected_fact": null,
+    "expected_behavior": "insufficient_evidence",
+    "label_status": "AI_prepared_pending_independent_review"
+  },
+  {
+    "id": "N3",
+    "question": "What is my tax?",
+    "split": "held_out",
+    "topic": "abstention",
+    "year": "FY_2025_26",
+    "expected_source": null,
+    "expected_passage": null,
+    "relevant_ids": [],
+    "expected_fact": null,
+    "expected_behavior": "clarification_required",
+    "label_status": "AI_prepared_pending_independent_review"
+  },
+  {
+    "id": "N4",
+    "question": "What is the surcharge rate?",
+    "split": "held_out",
+    "topic": "abstention",
+    "year": "FY_2025_26",
+    "expected_source": null,
+    "expected_passage": null,
+    "relevant_ids": [],
+    "expected_fact": null,
+    "expected_behavior": "insufficient_evidence",
+    "label_status": "AI_prepared_pending_independent_review"
+  }
+]

@@ -1,0 +1,246 @@
+.login-page {
+  min-height: 100vh;
+  background: #f5f7fb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 30px;
+}
+
+.login-card {
+  width: min(1000px, 100%);
+  min-height: 600px;
+  background: white;
+  border-radius: 18px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 45% 55%;
+  box-shadow: 0 20px 60px rgba(20, 45, 90, .13);
+}
+
+.brand-panel {
+  background: linear-gradient(155deg, #06194d, #0a317d);
+  color: white;
+  padding: 42px;
+  display: flex;
+  flex-direction: column;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-icon {
+  width: 43px;
+  height: 43px;
+  border-radius: 10px;
+  background: white;
+  color: #123c93;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.brand-name {
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.brand-subtitle {
+  font-size: 9px;
+  color: #bdc9e3;
+  margin-top: 3px;
+}
+
+.illustration {
+  height: 350px;
+  position: relative;
+  margin-top: 30px;
+}
+
+.document {
+  position: absolute;
+  width: 235px;
+  height: 165px;
+  background: white;
+  border-radius: 12px;
+  left: 45px;
+  top: 75px;
+  transform: rotate(-5deg);
+  padding: 28px;
+  box-shadow: 0 18px 35px rgba(0,0,0,.2);
+}
+
+.document-title {
+  width: 75px;
+  height: 12px;
+  background: #254fae;
+  border-radius: 4px;
+  margin-bottom: 20px;
+}
+
+.document-line {
+  width: 130px;
+  height: 7px;
+  background: #e2e8f4;
+  border-radius: 4px;
+  margin-bottom: 12px;
+}
+
+.document-line.short {
+  width: 85px;
+}
+
+.check {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #19a568;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rupee {
+  position: absolute;
+  left: 0;
+  top: 35px;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #2760d4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 700;
+  z-index: 2;
+}
+
+.tax {
+  position: absolute;
+  right: 15px;
+  top: 25px;
+  width: 76px;
+  height: 76px;
+  border-radius: 14px;
+  background: #0b9b5c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+}
+
+.tagline {
+  margin-top: auto;
+  font-size: 12px;
+  color: #d4dcef;
+}
+
+.form-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 50px;
+}
+
+.form-box {
+  width: min(390px, 100%);
+}
+
+.welcome {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.welcome h1 {
+  margin: 0;
+  font-size: 25px;
+  color: #172b5d;
+}
+
+.welcome p {
+  margin-top: 7px;
+  color: #8792a6;
+  font-size: 13px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+form > label {
+  color: #293858;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+input[type="email"],
+input[type="password"] {
+  width: 100%;
+  height: 45px;
+  border: 1px solid #dce2ec;
+  border-radius: 7px;
+  padding: 0 13px;
+  margin-bottom: 20px;
+  outline: none;
+}
+
+.options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+  font-size: 11px;
+}
+
+.remember {
+  color: #758198;
+}
+
+.options a,
+.signup a {
+  color: #2860d5;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+button {
+  height: 46px;
+  border: 0;
+  border-radius: 7px;
+  background: #194bc9;
+  color: white;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.signup {
+  text-align: center;
+  margin-top: 25px;
+  color: #8792a6;
+  font-size: 11px;
+}
+
+@media (max-width: 750px) {
+  .login-card {
+    grid-template-columns: 1fr;
+  }
+
+  .brand-panel {
+    display: none;
+  }
+
+  .form-panel {
+    padding: 35px 25px;
+  }
+}

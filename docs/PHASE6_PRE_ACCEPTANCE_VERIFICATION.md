@@ -1,0 +1,11 @@
+# Phase 6 pre-acceptance verification — Increment C
+
+**Decision: not accepted.** Controlled deterministic evidence responses are experimental and default off. Six records reflect project-owner self-review; 15 remain pending. The review is not independent professional validation. Normal LLM-generated tax answers remain disabled.
+
+The [controlled assistant](CONTROLLED_RAG_ASSISTANT.md) and [runtime security report](RAG_RUNTIME_SECURITY_VERIFICATION.md) describe scope, actual isolation, tests and the cooperative concurrency limit. Live synthetic browser checks covered login, six categories/citations, multi-topic recognition, clarification, unsupported topic and year, saved breakdown, reset, outage and a copied revoked-review abstention. Cross-user denial, navigation and default-disabled behavior were also checked against the isolated authenticated API. These are development checks, not independent evaluation or legal verification.
+
+Final suites: **77 Spring Boot tests**, **32 Angular tests**, **82 Python tests**, including actual isolated pgvector tests, passed. Angular production build passed; pre-existing dashboard/documents CSS warnings remain. Spring tests used an explicit Mockito Java agent and were run outside the restricted sandbox because local test servers cannot bind inside it. User-provided data, original approvals and unrelated databases were preserved.
+
+[Development freeze manifest](phase6-increment-c/DEVELOPMENT_FREEZE.json) records source and evidence hashes for an evaluator handoff, not a signed release or independent validation. The [evaluator guide](INDEPENDENT_EVALUATOR_GUIDE.md) and [blank worksheet](review/INDEPENDENT_EVALUATION_INCREMENT_B.csv) remain available. Independent evaluator must author fresh cases, freeze expected evidence and scoring separately, and score intent, retrieval, sufficiency, factual correctness, citations, abstention, privacy and access control independently.
+
+Blockers include independent legal/professional source review and evaluation; fuller evidence coverage; validated semantic conflict and intent handling; robust multi-host/privileged-writer revocation; protection against stale already-delivered client responses; production authorization and deployment security; and evidence-backed answer quality. Do not enable by default or claim Phase 6 acceptance based on these engineering checks.

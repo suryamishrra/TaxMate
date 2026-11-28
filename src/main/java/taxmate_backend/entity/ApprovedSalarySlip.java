@@ -1,0 +1,8 @@
+package taxmate_backend.entity;
+import jakarta.persistence.*; import java.math.BigDecimal; import java.time.Instant;
+/** User-confirmed values only; OCR values never populate this record automatically. */
+@Entity @Table(uniqueConstraints=@UniqueConstraint(columnNames="document_id")) public class ApprovedSalarySlip {
+ @Id @GeneratedValue(strategy=GenerationType.IDENTITY) private Long id; @OneToOne(optional=false) @JoinColumn(name="document_id",nullable=false) private TaxDocument document; @ManyToOne(optional=false) private AppUser approvedBy; @Column(length=10) private String pan; @Column(length=9) private String financialYear; @Column(precision=19,scale=2) private BigDecimal grossSalary; @Column(precision=19,scale=2) private BigDecimal basicSalary; @Column(precision=19,scale=2) private BigDecimal netSalary; @Column(nullable=false) private Instant approvedAt=Instant.now();
+ protected ApprovedSalarySlip(){} public ApprovedSalarySlip(TaxDocument d,AppUser u,String p,String fy,BigDecimal gross,BigDecimal basic,BigDecimal net){document=d;approvedBy=u;pan=p;financialYear=fy;grossSalary=gross;basicSalary=basic;netSalary=net;}
+ public Long getId(){return id;} public TaxDocument getDocument(){return document;} public AppUser getApprovedBy(){return approvedBy;} public String getPan(){return pan;} public String getFinancialYear(){return financialYear;} public BigDecimal getGrossSalary(){return grossSalary;} public BigDecimal getBasicSalary(){return basicSalary;} public BigDecimal getNetSalary(){return netSalary;} public Instant getApprovedAt(){return approvedAt;} public void update(String p,String fy,BigDecimal gross,BigDecimal basic,BigDecimal net){pan=p;financialYear=fy;grossSalary=gross;basicSalary=basic;netSalary=net;approvedAt=Instant.now();}
+}

@@ -1,0 +1,303 @@
+<div class="layout tax-shell">
+
+  <aside class="sidebar">
+
+    <div class="logo">
+      <div class="logo-box">₹</div>
+      <div>
+        <strong>TaxMate</strong>
+        <small>Smart Tax Platform</small>
+      </div>
+    </div>
+
+    <nav>
+
+      <a class="nav active">
+        <span>⌂</span> Dashboard
+      </a>
+
+      <a routerLink="/documents" class="nav">
+  <span>▣</span> Documents
+</a>
+
+      <a routerLink="/tax" class="nav">
+        <span>₹</span> Income Tax
+      </a>
+
+      <a class="nav">
+        <span>▤</span> GST
+      </a>
+
+      <a routerLink="/itr" class="nav"><span>▧</span> ITR Assistance</a>
+
+      <a routerLink="/recommendations" class="nav">
+        <span>◆</span> Tax Saving
+      </a>
+
+      <a class="nav">
+        <span>✓</span> Compliance
+      </a>
+
+      <a routerLink="/assistant" class="nav">
+        <span>●</span> AI Assistant
+      </a>
+
+      <a routerLink="/profile" class="nav">
+        <span>♙</span> Profile
+      </a>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+      <a class="nav">
+        <span>⚙</span> Settings
+      </a>
+
+      <a class="nav logout" (click)="logout()" (keydown.enter)="logout()" tabindex="0">
+  <span>⇥</span> Logout
+</a>
+    </div>
+
+  </aside>
+
+
+  <main class="main">
+
+    <header class="topbar">
+
+      <div>
+        <h1>Dashboard</h1>
+        <p>Your tax overview and document activity.</p>
+      </div>
+
+      <div class="top-actions">
+
+        <div class="avatar">{{userInitial}}</div>
+      </div>
+
+    </header>
+
+
+    <section class="content">
+
+      <div class="welcome-card">
+
+        <div>
+          <h2>Welcome, {{userName}} 👋</h2>
+          <p>
+            Manage your taxes, documents and compliance from one place.
+          </p>
+        </div>
+
+        <a routerLink="/documents" class="primary">
+          + Upload Document
+        </a>
+
+      </div>
+
+      @if (loading) {
+        <p class="state-message" role="status">Loading your dashboard…</p>
+      } @else if (error) {
+        <section class="state-message error-state" role="alert">
+          <p>{{error}}</p>
+          <button class="text-button" (click)="load()">Try again</button>
+        </section>
+      } @else {
+      <section class="panel analytics" aria-label="Financial analytics">
+        <div class="panel-title"><div><h3>Financial overview</h3><p>Saved estimates for the selected financial year and page. Amounts are not filing results.</p></div>
+          <label>Financial year <select [value]="financialYear" (change)="changeYear($event)" aria-label="Financial year">@if (!analytics?.financialYears?.length) { <option value="">No saved year</option> } @for (year of analytics?.financialYears || []; track year) { <option [value]="year">{{year.replace('_', ' ').replace('_', '–')}}</option> }</select></label>
+        </div>
+        <div class="analytics-cards">
+          <div><span>Confirmed annual gross salary</span><strong>{{analytics?.confirmedAnnualSalary != null ? (analytics!.confirmedAnnualSalary | currency:'INR') : 'Not available'}}</strong><small>Saved calculation input, from an approved salary used in an annual-confirmed estimate.</small></div>
+          <div><span>Taxable income · latest estimate</span><strong>{{savedCalculations.length ? (savedCalculations[0].calculation.taxableIncome | currency:'INR') : 'Not available'}}</strong><small>{{savedCalculations.length ? savedCalculations[0].regime + ' · ' + (savedCalculations[0].ruleVersion || 'legacy rule') : 'Create an estimate to see this value.'}}</small></div>
+          <div><span>Confirmed deductions · old estimate</span><strong>{{analytics?.confirmedDeductions != null ? (analytics!.confirmedDeductions | currency:'INR') : 'Not available'}}</strong><small>Amount applied to the latest old-regime estimate based on your confirmation.</small></div>
+          <div><span>Remaining shared 80C capacity</span><strong>{{analytics?.remaining80CUpperBound != null ? (analytics!.remaining80CUpperBound | currency:'INR') : 'Not available'}}</strong><small>From the latest old-regime estimate; upper bound only. 80CCC and 80CCD(1) may reduce it; qualifying payments and evidence are required.</small></div>
+        </div>
+        @if (analytics?.comparison; as pair) {
+          <h4>Old vs new regime · same saved inputs</h4><p>Saved estimates #{{pair.oldRegime.id}} and #{{pair.newRegime.id}} · Gross income {{pair.oldRegime.grossIncome | currency:'INR'}} · Rule {{pair.oldRegime.ruleVersion}} · {{pair.lowerRegime === 'EQUAL' ? 'Equal estimates' : pair.lowerRegime + ' has the lower estimated tax'}} · difference {{pair.difference | currency:'INR'}}</p>
+          <app-financial-chart title="Estimated tax by regime" [values]="[{label:'Old regime',value:pair.oldRegime.calculation.estimatedTax},{label:'New regime',value:pair.newRegime.calculation.estimatedTax}]"></app-financial-chart>
+          <small>Comparison reflects the saved inputs and does not establish eligibility to elect a regime.</small>
+        } @else { <p>No comparable old/new estimates with matching inputs and rule version on this page. <a routerLink="/tax">Compare regimes</a></p> }
+        @if (chartCalculation; as chosen) {
+          <label>Calculation for breakdowns <select [(ngModel)]="chartCalculationId">@for (item of savedCalculations; track item.id) { <option [ngValue]="item.id">#{{item.id}} · {{item.regime}} · {{item.ruleVersion || 'legacy'}} · {{item.createdAt | date:'short'}}</option> }</select></label>
+          <h4>Income and deductions · selected estimate</h4>
+          <app-financial-chart title="Income and deductions" [values]="[{label:'Standard deduction',value:chosen.calculation.standardDeduction},{label:'Eligible deductions',value:chosen.calculation.eligibleDeductions},{label:'Taxable income',value:chosen.calculation.taxableIncome}]"></app-financial-chart><small>Rounded taxable income and deductions may not add exactly to gross income.</small>
+          <h4>Tax liability components</h4><app-financial-chart title="Tax liability components" [values]="[{label:'Tax before rebate',value:chosen.calculation.taxBeforeRebate},{label:'Rebate',value:chosen.calculation.rebate},{label:'Surcharge',value:chosen.calculation.surcharge},{label:'Cess',value:chosen.calculation.healthAndEducationCess}]"></app-financial-chart><small>Rebate is a reduction; these bars are not additive.</small>
+          @if (analytics?.remaining80CUpperBound != null && analytics?.confirmedDeductions != null) { <h4>Shared 80C limit · upper-bound view</h4><app-financial-chart title="Shared 80C capacity" [values]="[{label:'Applied in old estimate',value:analytics!.confirmedDeductions!},{label:'Remaining upper bound',value:analytics!.remaining80CUpperBound!}]"></app-financial-chart><p>Other shared-limit deductions may reduce remaining room.</p> }
+          <h4>Saved estimate history</h4><p>Same inputs, regime and rule version; repeated estimates are not measured changes in income.</p>@if (compatibleHistory.length) { <app-financial-chart title="Comparable saved estimates" [values]="historyValues"></app-financial-chart> } @else { <p>Comparable history is unavailable for this legacy or incomplete snapshot.</p> }
+          <h4>Selected estimate breakdown</h4><div class="breakdown"><span>Gross income: {{chosen.calculation.grossIncome | currency:'INR'}}</span><span>Standard deduction: {{chosen.calculation.standardDeduction | currency:'INR'}}</span><span>Eligible deductions: {{chosen.calculation.eligibleDeductions | currency:'INR'}}</span><span>Tax before rebate: {{chosen.calculation.taxBeforeRebate | currency:'INR'}}</span><span>Rebate: {{chosen.calculation.rebate | currency:'INR'}}</span><span>Surcharge: {{chosen.calculation.surcharge | currency:'INR'}}</span><span>Cess: {{chosen.calculation.healthAndEducationCess | currency:'INR'}}</span></div>
+          @if (chosen.calculation.breakdown?.prepaidTax; as prepaid) { <p>TDS: {{prepaid.tds | currency:'INR'}} · Advance tax: {{prepaid.advanceTax | currency:'INR'}} · Self-assessment tax: {{prepaid.selfAssessmentTax | currency:'INR'}}</p><p>Confirmed prepaid tax: {{prepaid.total | currency:'INR'}} · Estimated payable: {{prepaid.outstandingPayable | currency:'INR'}} · Estimated excess: {{prepaid.excessPaid | currency:'INR'}} (not a guaranteed refund)</p> } @else { <p>Prepaid tax information not available for this estimate.</p> }
+        }
+        <h4>Conditional tax-saving insights</h4>
+        <p>Use your latest old-regime saved estimate. Scenarios are hypothetical, not guaranteed savings.</p>
+        <label>Eligible 80C amount from that estimate (₹) <input type="number" min="0" max="150000" [(ngModel)]="insightAmount"></label>
+        <p><label><input type="checkbox" [(ngModel)]="insightBaselineConfirmed"> I confirm this saved estimate applies to my situation.</label></p>
+        <p><label><input type="checkbox" [(ngModel)]="insightNoOtherShared"> I confirm no other deductions use the shared 80C limit.</label></p>
+        <button type="button" (click)="generateInsights()" [disabled]="insightLoading">{{insightLoading ? 'Loading insights…' : 'Show conditional insights'}}</button>
+        @if (insightError) { <p role="alert">{{insightError}}</p> }
+        @if (insight; as result) { <p>{{result.disclaimer}}</p> @for (item of result.recommendations; track item.id) { <div><strong>{{item.title}} · {{item.eligibilityStatus}}</strong><p>{{item.explanation}}</p>@if (item.estimatedReduction != null) { <p>Hypothetical estimated difference: {{item.estimatedReduction | currency:'INR'}}</p> }<ul>@for (condition of item.confirmations; track condition) { <li>{{condition}}</li> } @for (limit of item.limitations; track limit) { <li>{{limit}}</li> }</ul></div> } }
+        <p><a routerLink="/recommendations">Open full tax-saving scenarios →</a> · Additional eligible payments and applicable conditions must be confirmed.</p>
+      </section>
+      <div class="stats">
+
+        <div class="stat-card">
+          <div class="stat-icon blue">₹</div>
+          <div>
+            <span>Estimated Tax</span>
+            @if (savedCalculations.length) {
+              <strong>{{savedCalculations[0].calculation.estimatedTax | currency:'INR':'symbol':'1.0-0'}}</strong>
+              <small>Latest saved estimate · {{savedCalculations[0].financialYear.replace('_', ' ').replace('_', '–')}}</small>
+            } @else {
+              <strong>—</strong>
+              <small>No saved tax estimate</small>
+            }
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon green">↓</div>
+          <div>
+            <span>Potential Savings</span>
+            <strong>—</strong>
+            <small><a routerLink="/recommendations">Explore saved scenarios</a></small>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon purple">▣</div>
+          <div>
+            <span>Documents</span>
+            <strong>{{summary?.documentCount ?? 0}}</strong>
+            <small>{{pendingReviewCount}} pending review</small>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon orange">✓</div>
+          <div>
+            <span>Profile</span>
+            <strong>{{summary?.profileComplete ? 'Complete' : 'Incomplete'}}</strong>
+            <small>Based on your profile record</small>
+          </div>
+        </div>
+
+      </div>
+
+
+      <div class="grid">
+
+        <div class="panel">
+
+          <div class="panel-title">
+            <h3>Tax Summary</h3>
+            <span>Selected financial year</span>
+          </div>
+
+          @if (savedCalculations.length) {
+            <p>Showing estimates {{(page * 20) + 1}}–{{page * 20 + savedCalculations.length}}. Summary and charts reflect this page.</p>
+            <div class="calculation-list">
+              @for (saved of savedCalculations.slice(0, 5); track saved.id) {
+                <div class="calculation-row">
+                  <div>
+                    <strong>{{saved.financialYear.replace('_', ' ').replace('_', '–')}} · {{saved.regime === 'OLD' ? 'Old' : 'New'}} regime</strong>
+                    <small>{{saved.createdAt | date:'mediumDate'}} · {{saved.ruleVersion || 'Legacy calculation'}}</small>
+                  </div>
+                  <strong>{{saved.calculation.estimatedTax | currency:'INR':'symbol':'1.0-0'}}</strong>
+                  <button class="text-button" type="button" (click)="viewCalculation(saved.id)">{{selectedCalculationId === saved.id ? 'Hide details' : 'View details'}}</button>
+                </div>
+              }
+            </div>
+            <button type="button" (click)="changePage(-1)" [disabled]="page === 0">Previous estimates</button> <button type="button" (click)="changePage(1)" [disabled]="!analytics?.hasNext">Next estimates</button>
+            @if (detailsLoading) { <p class="state-message" role="status">Loading calculation details…</p> }
+            @if (detailsError) { <p class="error-copy" role="alert">{{detailsError}}</p> }
+            @if (selectedCalculation; as saved) {
+              <section class="calculation-details" aria-label="Saved tax calculation details">
+                <h4>{{saved.financialYear.replace('_', ' ').replace('_', '–')}} · {{saved.regime === 'OLD' ? 'Old' : 'New'}} regime</h4>
+                <dl>
+                  <div><dt>Gross income</dt><dd>{{saved.calculation.grossIncome | currency:'INR':'symbol':'1.0-0'}}</dd></div>
+                  <div><dt>Standard deduction</dt><dd>{{saved.calculation.standardDeduction | currency:'INR':'symbol':'1.0-0'}}</dd></div>
+                  <div><dt>Eligible deductions</dt><dd>{{saved.calculation.eligibleDeductions | currency:'INR':'symbol':'1.0-0'}}</dd></div>
+                  <div><dt>Taxable income</dt><dd>{{saved.calculation.taxableIncome | currency:'INR':'symbol':'1.0-0'}}</dd></div>
+                  <div><dt>Tax before rebate</dt><dd>{{saved.calculation.taxBeforeRebate | currency:'INR':'symbol':'1.0-0'}}</dd></div>
+                  <div><dt>Rebate</dt><dd>{{saved.calculation.rebate | currency:'INR':'symbol':'1.0-0'}}</dd></div>
+                  <div><dt>Surcharge</dt><dd>{{saved.calculation.surcharge | currency:'INR':'symbol':'1.0-0'}}</dd></div>
+                  <div><dt>Health and education cess</dt><dd>{{saved.calculation.healthAndEducationCess | currency:'INR':'symbol':'1.0-0'}}</dd></div>
+                  <div><dt>Estimated tax</dt><dd>{{saved.calculation.estimatedTax | currency:'INR':'symbol':'1.0-0'}}</dd></div>
+                </dl>
+                <p>Assessment year: {{saved.assessmentYear || 'Unavailable'}} · Rule version: {{saved.ruleVersion || 'Legacy / unavailable'}}</p>
+                @if (originalInputs(saved); as inputs) { <details><summary>Original saved inputs</summary><pre>{{inputs | json}}</pre></details> }
+                @else { <p>Original input snapshot is unavailable for this record.</p> }
+                @if (saved.calculation.breakdown; as detail) {
+                  <details><summary>Original slab and relief breakdown</summary>
+                    <p>Taxable income before rounding: {{detail.taxableIncomeBeforeRounding | currency:'INR'}} · After rounding: {{detail.taxableIncomeAfterRounding | currency:'INR'}}</p>
+                    @for (slab of detail.slabs; track slab.lower) { <p>₹{{slab.lower}} – {{slab.upper === null ? 'above' : '₹' + slab.upper}} · {{slab.rate * 100}}% · Tax: {{slab.tax | currency:'INR'}}</p> }
+                    <p>87A rebate: {{detail.section87ARebate | currency:'INR'}} · Rebate relief: {{detail.rebateMarginalRelief | currency:'INR'}}</p>
+                    <p>Surcharge before relief: {{detail.surchargeBeforeRelief | currency:'INR'}} · Surcharge relief: {{detail.surchargeMarginalRelief | currency:'INR'}}</p>
+                    @if (detail.prepaidTax; as credits) { <p>TDS: {{credits.tds | currency:'INR'}} · Advance: {{credits.advanceTax | currency:'INR'}} · Self-assessment: {{credits.selfAssessmentTax | currency:'INR'}}</p><p>Confirmed total: {{credits.total | currency:'INR'}} · Estimated payable: {{credits.outstandingPayable | currency:'INR'}} · Estimated excess: {{credits.excessPaid | currency:'INR'}} (not a guaranteed refund)</p> }
+                    @else { <p>Prepaid-tax details were not supplied or are unavailable in this historical record.</p> }
+                  </details>
+                } @else { <p>Detailed historical breakdown is unavailable for this record.</p> }
+                <details><summary>Original assumptions and limitations</summary><ul>@for (item of saved.calculation.assumptions; track item) { <li>{{item}}</li> } @for (item of saved.calculation.limitations; track item) { <li>{{item}}</li> }</ul></details>
+              </section>
+            }
+          } @else {
+            <p class="empty-copy">There is no saved tax calculation to display yet. Run an estimate to review it.</p>
+            <a routerLink="/tax" class="text-button">Open tax calculator →</a>
+          }
+
+        </div>
+
+
+        <div class="panel">
+
+          <div class="panel-title">
+            <h3>Recent Activity</h3>
+            <a routerLink="/documents">View documents</a>
+          </div>
+
+          <div class="activity">
+            <p>All current records · page {{activityPage + 1}}. Document events have no verified financial year; deleted documents are omitted.</p>
+            <button type="button" (click)="changeActivityPage(-1)" [disabled]="activityPage === 0">Previous activity</button> <button type="button" (click)="changeActivityPage(1)" [disabled]="!hasMoreActivity">Next activity</button>
+            @if (activities.length) {
+              @for (activity of activities; track activity.kind + activity.recordId + activity.occurredAt) {
+                <div class="activity-row">
+                  <div class="activity-icon">•</div>
+                  <div><strong>{{activity.label}}</strong><small>{{activity.detail}} · {{activity.occurredAt | date:'medium'}}</small></div>
+                </div>
+              }
+            } @else {
+              <p class="empty-copy">No document activity yet.</p>
+            }
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <div class="panel workflow-panel">
+
+        <div class="panel-title">
+          <h3>TaxMate Workflow</h3>
+          <span>{{completedSteps}} of 5 completed</span>
+        </div>
+
+        <div class="workflow">
+          @for (step of workflowSteps; track step.title; let i = $index) {
+            <div class="step" [class.completed]="step.state === 'Complete'">
+              <div class="circle">{{step.state === 'Complete' ? '✓' : i + 1}}</div>
+              <strong>{{step.title}}</strong>
+              <small>{{step.state}}</small>
+            </div>
+            @if (i < workflowSteps.length - 1) { <div class="connector"></div> }
+          }
+        </div>
+
+      </div>
+      }
+
+    </section>
+
+  </main>
+
+</div>

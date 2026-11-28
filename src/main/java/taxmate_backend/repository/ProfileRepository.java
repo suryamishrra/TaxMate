@@ -1,0 +1,1 @@
+package taxmate_backend.repository; import taxmate_backend.entity.*; import org.springframework.data.jpa.repository.JpaRepository; import java.util.Optional; public interface ProfileRepository extends JpaRepository<TaxpayerProfile,Long>{Optional<TaxpayerProfile> findByUser(AppUser user); boolean existsByUser(AppUser user);}

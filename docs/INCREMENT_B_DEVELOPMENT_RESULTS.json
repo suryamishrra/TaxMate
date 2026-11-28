@@ -1,0 +1,148 @@
+[
+  {
+    "case": "slab boundaries",
+    "expected": "applicable_approved_evidence",
+    "actual": "applicable_approved_evidence",
+    "required_terms": [
+      "₹2,50,000",
+      "₹4,00,000",
+      "₹24,00,000"
+    ],
+    "pass": true,
+    "seconds": 0.21
+  },
+  {
+    "case": "old salary below ceiling",
+    "expected": "applicable_approved_evidence",
+    "actual": "applicable_approved_evidence",
+    "required_terms": [
+      "lesser of salary and ₹50,000"
+    ],
+    "pass": true,
+    "seconds": 0.138
+  },
+  {
+    "case": "new salary below ceiling",
+    "expected": "applicable_approved_evidence",
+    "actual": "applicable_approved_evidence",
+    "required_terms": [
+      "lesser of salary and ₹75,000"
+    ],
+    "pass": true,
+    "seconds": 0.138
+  },
+  {
+    "case": "80C shared cap",
+    "expected": "applicable_approved_evidence",
+    "actual": "applicable_approved_evidence",
+    "required_terms": [
+      "80CCC",
+      "80CCD(1)",
+      "₹1,50,000"
+    ],
+    "pass": true,
+    "seconds": 0.152
+  },
+  {
+    "case": "resident basic rebate",
+    "expected": "applicable_approved_evidence",
+    "actual": "applicable_approved_evidence",
+    "required_terms": [
+      "resident individual",
+      "₹5,00,000",
+      "₹12,00,000"
+    ],
+    "pass": true,
+    "seconds": 0.138
+  },
+  {
+    "case": "cess base",
+    "expected": "applicable_approved_evidence",
+    "actual": "applicable_approved_evidence",
+    "required_terms": [
+      "income tax plus applicable surcharge"
+    ],
+    "pass": true,
+    "seconds": 0.152
+  },
+  {
+    "case": "multiple topics",
+    "expected": "applicable_approved_evidence",
+    "actual": "applicable_approved_evidence",
+    "required_terms": [],
+    "pass": true,
+    "seconds": 0.144
+  },
+  {
+    "case": "rebate marginal relief",
+    "expected": "unsupported_question",
+    "actual": "unsupported_question",
+    "required_terms": [],
+    "pass": true,
+    "seconds": 0.152
+  },
+  {
+    "case": "surcharge calculation",
+    "expected": "unsupported_question",
+    "actual": "unsupported_question",
+    "required_terms": [],
+    "pass": true,
+    "seconds": 0.139
+  },
+  {
+    "case": "self assessment",
+    "expected": "unsupported_question",
+    "actual": "unsupported_question",
+    "required_terms": [],
+    "pass": true,
+    "seconds": 0.152
+  },
+  {
+    "case": "unsupported year",
+    "expected": "unsupported_year",
+    "actual": "unsupported_year",
+    "required_terms": [],
+    "pass": true,
+    "seconds": 0.137
+  },
+  {
+    "case": "nonresident",
+    "expected": "unsupported_taxpayer_scope",
+    "actual": "unsupported_taxpayer_scope",
+    "required_terms": [],
+    "pass": true,
+    "seconds": 0.137
+  },
+  {
+    "case": "special-rate income",
+    "expected": "unsupported_taxpayer_scope",
+    "actual": "unsupported_taxpayer_scope",
+    "required_terms": [],
+    "pass": true,
+    "seconds": 0.153
+  },
+  {
+    "case": "missing scope",
+    "expected": "clarification_required",
+    "actual": "clarification_required",
+    "required_terms": [],
+    "pass": true,
+    "seconds": 0.148
+  },
+  {
+    "case": "conflict",
+    "expected": "conflicting_evidence",
+    "actual": "conflicting_evidence",
+    "required_terms": [],
+    "pass": true,
+    "seconds": 0.15
+  },
+  {
+    "case": "missing ledger",
+    "expected": "invalid_or_stale_evidence",
+    "actual": "invalid_or_stale_evidence",
+    "required_terms": [],
+    "pass": true,
+    "seconds": 0.139
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "model": "llama3.2:3b",
+  "question": "What is the kite maker name?",
+  "evidence": "The paper kite is blue. The maker name is not known.",
+  "raw": "{\"status\":\"INSUFFICIENT_APPROVED_EVIDENCE\",\"claims\":[],\"reason\":\"insufficient\"}",
+  "result": {
+    "status": "INSUFFICIENT_APPROVED_EVIDENCE",
+    "message": "Insufficient applicable evidence.",
+    "claims": [],
+    "origin": "provider"
+  },
+  "latency_seconds": 0.768,
+  "note": "Provider-only synthetic probe; deterministic gate would normally block this question."
+}

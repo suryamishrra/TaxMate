@@ -1,0 +1,147 @@
+<main class="tax-page">
+  <header class="page-header">
+    <a routerLink="/dashboard" class="back-link">← Dashboard</a>
+    <h1>Income tax estimate</h1>
+    <p>FY 2025–26 · Estimates are based on the tax API and the information you provide.</p>
+    <p>Single approved-salary calculation uses the approved salary only; other income is included in comparison.</p>
+    <p>Supported estimate: resident individual under 60 with ordinary slab-rate income. Special-rate income, capital gains, agricultural income, non-residents and senior-specific slabs are not supported. These are not filing calculations.</p>
+  </header>
+
+  <section class="calculator">
+    <div class="mode-tabs" role="tablist" aria-label="Calculation method">
+      <button type="button" role="tab" [attr.aria-selected]="mode === 'manual'" [class.active]="mode === 'manual'" (click)="setMode('manual')">Enter income</button>
+      <button type="button" role="tab" [attr.aria-selected]="mode === 'approved'" [class.active]="mode === 'approved'" (click)="setMode('approved')">Use approved salary slip</button>
+    </div>
+
+    <form (ngSubmit)="calculate()">
+      <fieldset>
+        <legend>Confirm this calculation is within the supported scope</legend>
+        <label><input type="checkbox" name="residentUnder60" [(ngModel)]="scope.residentUnder60"> I am a resident individual under 60 during FY 2025–26.</label><br>
+        <label><input type="checkbox" name="ordinaryIncomeOnly" [(ngModel)]="scope.ordinaryIncomeOnly"> All entered income is salary or other ordinary slab-rate income.</label><br>
+        <label><input type="checkbox" name="noUnsupportedIncome" [(ngModel)]="scope.noUnsupportedIncome"> I have no special-rate income, capital gains, business, foreign or agricultural income, or unsupported loss adjustments.</label><br>
+        <label><input type="checkbox" name="deductionEligibilityConfirmed" [(ngModel)]="scope.deductionEligibilityConfirmed"> Any 80C amount entered is eligible for this year and is not duplicated; I understand the shared cap.</label>
+      </fieldset>
+      <div class="form-grid">
+        <label>Financial year
+          <input value="FY 2025–26" readonly aria-label="Financial year FY 2025–26">
+        </label>
+        <label>Tax regime
+          <select [(ngModel)]="regime" name="regime">
+            <option value="NEW">New regime</option>
+            <option value="OLD">Old regime</option>
+          </select>
+        </label>
+
+        @if (mode === 'manual') {
+          <label>Annual salary income (₹)
+            <input type="number" min="0" step="1" [(ngModel)]="salaryIncome" name="salaryIncome" placeholder="0">
+          </label>
+          <label>Other income (₹)
+            <input type="number" min="0" step="1" [(ngModel)]="otherIncome" name="otherIncome" placeholder="0">
+          </label>
+        } @else {
+          <label class="wide">Approved salary-slip document
+            <select [(ngModel)]="selectedDocumentId" name="documentId">
+              <option [ngValue]="null">Choose an approved document</option>
+              @for (doc of approvedDocuments; track doc.id) {
+                <option [ngValue]="doc.id" [disabled]="doc.approvedSalary?.grossSalary == null || !doc.approvedSalary?.financialYear || !['2025-2026', '2025/2026'].includes(doc.approvedSalary?.financialYear || '')">
+                  {{doc.originalName}} · {{doc.approvedSalary?.financialYear || 'FY missing'}}{{doc.approvedSalary?.grossSalary == null ? ' · gross salary missing' : ''}}{{doc.approvedSalary?.financialYear && !['2025-2026', '2025/2026'].includes(doc.approvedSalary?.financialYear || '') ? ' · FY not supported' : ''}}
+                </option>
+              }
+            </select>
+            @if (documentsLoading) { <small>Loading your documents…</small> }
+            @if (!documentsLoading && approvedDocuments.length === 0) { <small>No approved salary-slip documents found. Review and approve one in <a routerLink="/documents">Documents</a>.</small> }
+          </label>
+          <label>Other ordinary income for comparison (₹)
+            <input type="number" min="0" step="1" [(ngModel)]="otherIncome" name="otherIncome" placeholder="0">
+          </label>
+          @if (selectedDocument) {
+            <div class="annual-confirm wide">
+              <strong>Annual salary confirmation</strong>
+              <p>The approved gross salary ({{selectedDocument.approvedSalary?.grossSalary | currency:'INR':'symbol':'1.0-0'}}) must represent the employee’s <b>full financial year</b>, not one month, one pay period, or an incomplete year. Confirm this is an annual amount before calculating.</p>
+              <label class="check"><input type="checkbox" [(ngModel)]="annualGrossSalaryConfirmed" name="annualConfirmation"> I confirm this approved gross salary represents a full year.</label>
+            </div>
+          }
+        }
+
+        @if (true) {
+          <label [class.wide]="mode === 'approved'">Eligible old-regime section 80C deduction (₹)
+            <input type="number" min="0" step="1" [(ngModel)]="deductions" name="deductions" placeholder="0">
+            <small>Enter only deductions you have verified as eligible. The API applies its own cap.</small>
+          </label>
+        }
+      </div>
+      <fieldset><legend>Prepaid tax (optional)</legend>
+        <label><input type="checkbox" name="prepaidEnabled" [(ngModel)]="prepaidEnabled"> Include confirmed annual prepaid tax</label>
+        @if (prepaidEnabled) {
+          <div class="form-grid">
+            <label>TDS (₹)<input type="number" min="0" step="0.01" name="tds" [(ngModel)]="tds"></label>
+            <label>Advance tax (₹)<input type="number" min="0" step="0.01" name="advanceTax" [(ngModel)]="advanceTax"></label>
+            <label>Self-assessment tax (₹)<input type="number" min="0" step="0.01" name="selfAssessmentTax" [(ngModel)]="selfAssessmentTax"></label>
+          </div>
+          <label><input type="checkbox" name="prepaidConfirmed" [(ngModel)]="prepaidConfirmed"> These annual amounts are complete and not duplicated.</label>
+          <p>Excess is an estimate, not a guaranteed refund. Interest and penalties are excluded.</p>
+        }
+      </fieldset>
+      @if (documentProblem && mode === 'approved') { <p class="notice">{{documentProblem}}</p> }
+      @if (error) { <p class="error" role="alert">{{error}}</p> }
+      <button type="button" class="calculate" (click)="compare()" [disabled]="calculating">Compare both regimes</button>
+      <button class="calculate" type="submit" [disabled]="calculating || documentsLoading || (mode === 'approved' && !!documentProblem)">{{calculating ? 'Calculating…' : 'Calculate estimate'}}</button>
+    </form>
+  </section>
+
+  @if (result; as tax) {
+    <section class="result" aria-live="polite">
+      <div class="result-heading"><div><span>Estimated tax · {{tax.financialYear.replace('_', ' ').replace('_', '–')}}</span><h2>{{tax.estimatedTax | currency:'INR':'symbol':'1.0-0'}}</h2></div><span class="regime-badge">{{tax.regime === 'OLD' ? 'Old regime' : 'New regime'}}</span></div>
+      <h3>Calculation breakdown</h3>
+      <dl class="breakdown">
+        <div><dt>Gross income</dt><dd>{{tax.grossIncome | currency:'INR':'symbol':'1.0-0'}}</dd></div>
+        <div><dt>Salary income</dt><dd>{{tax.salaryIncome | currency:'INR':'symbol':'1.0-0'}}</dd></div>
+        <div><dt>Standard deduction</dt><dd>− {{tax.standardDeduction | currency:'INR':'symbol':'1.0-0'}}</dd></div>
+        <div><dt>Eligible deductions</dt><dd>− {{tax.eligibleDeductions | currency:'INR':'symbol':'1.0-0'}}</dd></div>
+        <div><dt>Taxable income</dt><dd>{{tax.taxableIncome | currency:'INR':'symbol':'1.0-0'}}</dd></div>
+        <div><dt>Tax before rebate</dt><dd>{{tax.taxBeforeRebate | currency:'INR':'symbol':'1.0-0'}}</dd></div>
+        <div><dt>Rebate</dt><dd>− {{tax.rebate | currency:'INR':'symbol':'1.0-0'}}</dd></div>
+        <div><dt>Surcharge</dt><dd>{{tax.surcharge | currency:'INR':'symbol':'1.0-0'}}</dd></div>
+        <div><dt>Tax before cess</dt><dd>{{tax.taxBeforeCess | currency:'INR':'symbol':'1.0-0'}}</dd></div>
+        <div><dt>Health and education cess</dt><dd>{{tax.healthAndEducationCess | currency:'INR':'symbol':'1.0-0'}}</dd></div>
+      </dl>
+      @if (tax.breakdown; as detail) {
+        <details><summary>Slab-wise calculation and relief</summary>
+          <p>AY {{detail.assessmentYear}} · {{detail.ruleVersion}}</p>
+          <p>Income before rounding: {{detail.taxableIncomeBeforeRounding | currency:'INR':'symbol':'1.2-2'}} · After rounding: {{detail.taxableIncomeAfterRounding | currency:'INR':'symbol':'1.0-0'}}</p>
+          @for (slab of detail.slabs; track slab.lower) { <p>₹{{slab.lower}} – {{slab.upper === null ? 'above' : '₹' + slab.upper}} · {{slab.rate * 100}}% · taxable {{slab.taxableAmount | currency:'INR':'symbol':'1.2-2'}} · tax {{slab.tax | currency:'INR':'symbol':'1.2-2'}}</p> }
+          <p>Section 87A rebate: {{detail.section87ARebate | currency:'INR':'symbol':'1.2-2'}} · Rebate marginal relief: {{detail.rebateMarginalRelief | currency:'INR':'symbol':'1.2-2'}}</p>
+          <p>Surcharge before relief: {{detail.surchargeBeforeRelief | currency:'INR':'symbol':'1.2-2'}} · Surcharge relief: {{detail.surchargeMarginalRelief | currency:'INR':'symbol':'1.2-2'}}</p>
+          <p>Liability before final rounding: {{detail.liabilityBeforeFinalRounding | currency:'INR':'symbol':'1.2-2'}}</p>
+          @for (source of detail.sources; track source) { <a [href]="source" target="_blank" rel="noopener">Official source</a> }
+        </details>
+      }
+      @if (tax.breakdown?.prepaidTax; as credits) {
+        <section><h3>Confirmed prepaid tax</h3><p>TDS: {{credits.tds | currency:'INR'}} · Advance tax: {{credits.advanceTax | currency:'INR'}} · Self-assessment: {{credits.selfAssessmentTax | currency:'INR'}}</p><p>Total: {{credits.total | currency:'INR'}} · Estimated payable: {{credits.outstandingPayable | currency:'INR'}} · Estimated excess paid: {{credits.excessPaid | currency:'INR'}}</p><p>Excess is not a guaranteed refund; interest and penalties are excluded.</p></section>
+      }
+      <div class="detail-grid">
+        <section><h3>Assumptions</h3><ul>@for (item of tax.assumptions; track item) { <li>{{item}}</li> }</ul></section>
+        <section><h3>Limitations</h3><ul>@for (item of tax.limitations; track item) { <li>{{item}}</li> }</ul></section>
+      </div>
+    </section>
+  }
+</main>
+
+@if (comparison; as value) {
+  <section class="result" aria-live="polite">
+    <h2>Regime comparison</h2>
+    <p>Old: {{value.oldRegime.estimatedTax | currency:'INR':'symbol':'1.0-0'}} · New: {{value.newRegime.estimatedTax | currency:'INR':'symbol':'1.0-0'}}</p>
+    <p>Difference: {{value.difference | currency:'INR':'symbol':'1.0-0'}} · Lower estimate: {{value.lowerRegime}}</p>
+    <p>Old taxable income: {{value.oldRegime.taxableIncome | currency:'INR':'symbol':'1.0-0'}} · New taxable income: {{value.newRegime.taxableIncome | currency:'INR':'symbol':'1.0-0'}}</p>
+    @for (tax of [value.oldRegime, value.newRegime]; track tax.regime) {
+      @if (tax.breakdown; as detail) { <details><summary>{{tax.regime}} slab breakdown</summary>
+        @for (slab of detail.slabs; track slab.lower) { <p>₹{{slab.lower}} – {{slab.upper === null ? 'above' : '₹' + slab.upper}} · {{slab.rate * 100}}% · tax {{slab.tax | currency:'INR':'symbol':'1.2-2'}}</p> }
+        @if (detail.prepaidTax; as credits) { <p>Prepaid: {{credits.total | currency:'INR'}} · Estimated payable: {{credits.outstandingPayable | currency:'INR'}} · Estimated excess: {{credits.excessPaid | currency:'INR'}}</p> }
+        <p>87A rebate: {{detail.section87ARebate | currency:'INR'}} · Rebate relief: {{detail.rebateMarginalRelief | currency:'INR'}} · Surcharge relief: {{detail.surchargeMarginalRelief | currency:'INR'}}</p>
+      </details> }
+    }
+    <p>Rule version: {{value.ruleVersion}}. {{value.disclaimer}}</p>
+    <p>Both calculations are saved to dashboard history. The estimate assumes a resident individual under 60 with normal-rate income.</p>
+  </section>
+}

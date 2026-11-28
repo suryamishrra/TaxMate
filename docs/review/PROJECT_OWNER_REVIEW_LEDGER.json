@@ -1,0 +1,194 @@
+{
+  "schema": 1,
+  "reviews": {
+    "itd-ay2026-table-17": {
+      "decision": "Approved",
+      "reviewer": "surya",
+      "date": "2026-11-27",
+      "comments": "Project-owner self-review: owner confirmed the six wordings, scope and four assessment fields. Not independent professional or expert validation.",
+      "corrected_text": "FY 2025–26 / AY 2026–27; resident individual under 60; ordinary slab-rate income only. Old regime: ₹0–₹2,50,000: 0%; above ₹2,50,000–₹5,00,000: 5%; above ₹5,00,000–₹10,00,000: 20%; above ₹10,00,000: 30%. New regime: ₹0–₹4,00,000: 0%; above ₹4,00,000–₹8,00,000: 5%; above ₹8,00,000–₹12,00,000: 10%; above ₹12,00,000–₹16,00,000: 15%; above ₹16,00,000–₹20,00,000: 20%; above ₹20,00,000–₹24,00,000: 25%; above ₹24,00,000: 30%. Rates apply progressively. Special-rate income, capital gains and agricultural income are outside this scope.",
+      "candidate_digest": "d64de5d764240a8937ab574255e3d957bad5a932e7d597a56f42aa8248f86fc2",
+      "source_checksum": "d37329e502e497e5e1939dc3bcad31fc7d135f9496ef0751f04bb2048bffbf91"
+    },
+    "itr1-2026-row-112": {
+      "decision": "Approved",
+      "reviewer": "surya",
+      "date": "2026-11-27",
+      "comments": "Project-owner self-review: owner confirmed the six wordings, scope and four assessment fields. Not independent professional or expert validation.",
+      "corrected_text": "FY 2025–26 / AY 2026–27: for eligible salary income under the old regime, the section 16(ia) standard deduction is the lesser of salary and ₹50,000.",
+      "candidate_digest": "85ed707fa9b2b99021be7f82315ff98700357f2fe94c46f467dabeb69cae302a",
+      "source_checksum": "fd0e447af6c0a6ed43c29697722c4d469f42d5e7a0bad54e21bd4600803a100a"
+    },
+    "itr1-2026-row-215": {
+      "decision": "Approved",
+      "reviewer": "surya",
+      "date": "2026-11-27",
+      "comments": "Project-owner self-review: owner confirmed the six wordings, scope and four assessment fields. Not independent professional or expert validation.",
+      "corrected_text": "FY 2025–26 / AY 2026–27: for eligible salary income taxed under section 115BAC(1A)(iii), the section 16(ia) standard deduction is the lesser of salary and ₹75,000.",
+      "candidate_digest": "9c9bce4edd6ce34cf37f07a790c9a22f8bac083cad7bda337b3e9646afc4fdae",
+      "source_checksum": "fd0e447af6c0a6ed43c29697722c4d469f42d5e7a0bad54e21bd4600803a100a"
+    },
+    "itd-ay2026-table-29": {
+      "decision": "Approved",
+      "reviewer": "surya",
+      "date": "2026-11-27",
+      "comments": "Project-owner self-review: owner confirmed the six wordings, scope and four assessment fields. Not independent professional or expert validation.",
+      "corrected_text": "FY 2025–26 / AY 2026–27: under the old regime, qualifying deductions under sections 80C, 80CCC and 80CCD(1) share a combined ceiling of ₹1,50,000 under section 80CCE. Each payment must independently meet the relevant statutory conditions. Section 115BAC restricts Chapter VI-A deductions under the new regime; unused ceiling alone is not an eligible payment.",
+      "candidate_digest": "35ab345dac30de51a407a1a0c6b0e217c1261be7ca58e8c876c8bb73779d4cdd",
+      "source_checksum": "d37329e502e497e5e1939dc3bcad31fc7d135f9496ef0751f04bb2048bffbf91"
+    },
+    "itd-ay2026-table-23": {
+      "decision": "Approved",
+      "reviewer": "surya",
+      "date": "2026-11-27",
+      "comments": "Project-owner self-review: owner confirmed the six wordings, scope and four assessment fields. Not independent professional or expert validation.",
+      "corrected_text": "FY 2025–26 / AY 2026–27: for a resident individual, the section 87A old-regime rebate is the lesser of income tax and ₹12,500 when total income does not exceed ₹5,00,000. Under the new regime, when total income does not exceed ₹12,00,000, it is the lesser of income tax and ₹60,000, limited to tax payable at section 115BAC(1A) rates. This statement covers ordinary slab-rate income only. Rebate marginal relief above ₹12,00,000 is a separate rule and is not stated here.",
+      "candidate_digest": "8e2269d00104339883cc847587cbcbb4cb00198fc7ae3d89e81270b4cc994202",
+      "source_checksum": "d37329e502e497e5e1939dc3bcad31fc7d135f9496ef0751f04bb2048bffbf91"
+    },
+    "itd-ay2026-paragraph-cess": {
+      "decision": "Approved",
+      "reviewer": "surya",
+      "date": "2026-11-27",
+      "comments": "Project-owner self-review: owner confirmed the six wordings, scope and four assessment fields. Not independent professional or expert validation.",
+      "corrected_text": "FY 2025–26 / AY 2026–27: health and education cess is 4% of income tax plus applicable surcharge, after applicable relief, within the stated resident-individual ordinary-income scope.",
+      "candidate_digest": "3e6b6aa427cad291ca7dc7e8a0911ac880a2a1f1aaeecc9ef89c1bfcf1ae211c",
+      "source_checksum": "d37329e502e497e5e1939dc3bcad31fc7d135f9496ef0751f04bb2048bffbf91"
+    },
+    "itr1-2026-row-104": {
+      "decision": "Pending",
+      "reviewer": "",
+      "date": "",
+      "comments": "",
+      "corrected_text": "",
+      "candidate_digest": "f164f83ff75999fe50d976cc97715f0287fc169836e2b7228ae194b44dff22a9",
+      "source_checksum": "fd0e447af6c0a6ed43c29697722c4d469f42d5e7a0bad54e21bd4600803a100a"
+    },
+    "itr1-2026-row-110": {
+      "decision": "Pending",
+      "reviewer": "",
+      "date": "",
+      "comments": "",
+      "corrected_text": "",
+      "candidate_digest": "b85969574ac860fa892ad39a9cf5329f07cdddb9f18caf7a94e0266b12c740c7",
+      "source_checksum": "fd0e447af6c0a6ed43c29697722c4d469f42d5e7a0bad54e21bd4600803a100a"
+    },
+    "itr1-2026-row-111": {
+      "decision": "Pending",
+      "reviewer": "",
+      "date": "",
+      "comments": "",
+      "corrected_text": "",
+      "candidate_digest": "e0df18dbcbf6fed467e44e4205909195fce8781bbd126fdc3c5fcf1f7670452a",
+      "source_checksum": "fd0e447af6c0a6ed43c29697722c4d469f42d5e7a0bad54e21bd4600803a100a"
+    },
+    "itr1-2026-row-113": {
+      "decision": "Pending",
+      "reviewer": "",
+      "date": "",
+      "comments": "",
+      "corrected_text": "",
+      "candidate_digest": "765c6a46903d0f9358f5cf422b3ae010f8ede38de52897c63529a1f3395c4362",
+      "source_checksum": "fd0e447af6c0a6ed43c29697722c4d469f42d5e7a0bad54e21bd4600803a100a"
+    },
+    "itr1-2026-row-189": {
+      "decision": "Pending",
+      "reviewer": "",
+      "date": "",
+      "comments": "",
+      "corrected_text": "",
+      "candidate_digest": "32e1be21aea6cd2b01ed79d2e7c73408a0d34414898eb71b78c46df696ea98c2",
+      "source_checksum": "fd0e447af6c0a6ed43c29697722c4d469f42d5e7a0bad54e21bd4600803a100a"
+    },
+    "itr1-2026-row-190": {
+      "decision": "Pending",
+      "reviewer": "",
+      "date": "",
+      "comments": "",
+      "corrected_text": "",
+      "candidate_digest": "31cf6591f9d4b8d09cdf64206eab82440d4e37b7b7933a4af0a4b2a73dc3e863",
+      "source_checksum": "fd0e447af6c0a6ed43c29697722c4d469f42d5e7a0bad54e21bd4600803a100a"
+    },
+    "itr1-2026-row-192": {
+      "decision": "Pending",
+      "reviewer": "",
+      "date": "",
+      "comments": "",
+      "corrected_text": "",
+      "candidate_digest": "5cd0232afc2eb36d1d11d5c8230467049f7c2c01b8026b99b9bd6067acbb3597",
+      "source_checksum": "fd0e447af6c0a6ed43c29697722c4d469f42d5e7a0bad54e21bd4600803a100a"
+    },
+    "itd-ay2026-table-22": {
+      "decision": "Pending",
+      "reviewer": "",
+      "date": "",
+      "comments": "",
+      "corrected_text": "",
+      "candidate_digest": "4837207fc0a2bb06c1d5e67f387437630ec5e842ce3b4b69fda84422d3b000d3",
+      "source_checksum": "d37329e502e497e5e1939dc3bcad31fc7d135f9496ef0751f04bb2048bffbf91"
+    },
+    "itd-ay2026-table-24": {
+      "decision": "Pending",
+      "reviewer": "",
+      "date": "",
+      "comments": "",
+      "corrected_text": "",
+      "candidate_digest": "1d0e647c2d62aea333ffdb5a23d50c748886805b2d7073bb19d0363761751b6f",
+      "source_checksum": "d37329e502e497e5e1939dc3bcad31fc7d135f9496ef0751f04bb2048bffbf91"
+    },
+    "itd-ay2026-paragraph-surcharge-explanation": {
+      "decision": "Pending",
+      "reviewer": "",
+      "date": "",
+      "comments": "",
+      "corrected_text": "",
+      "candidate_digest": "9dd78681ef0bf11c9661262d4def62cc28cc39904ee6cf807927a438c93b1d5f",
+      "source_checksum": "d37329e502e497e5e1939dc3bcad31fc7d135f9496ef0751f04bb2048bffbf91"
+    },
+    "itd-tax-payments-140a": {
+      "decision": "Pending",
+      "reviewer": "",
+      "date": "",
+      "comments": "",
+      "corrected_text": "",
+      "candidate_digest": "411e3a645d3bd910adba8b4f00d5414e8de3aba6d27b0171767f55a044ec73e1",
+      "source_checksum": "3c4cdc34654f6bf30942db2c7cd4fb928fc33b822de9753fb14aa1fa4de87319"
+    },
+    "itd-faq-2024-salary-limit": {
+      "decision": "Pending",
+      "reviewer": "",
+      "date": "",
+      "comments": "",
+      "corrected_text": "",
+      "candidate_digest": "df7a192b80d96fdd3b26e7bc3464bcf3799088893edad5745de1600917a1db18",
+      "source_checksum": "2261e834aa5b2ad546f7cf6fbdc8730daa7fc4dcb739fb15aa384dec53389d4b"
+    },
+    "statute-288a-rounding": {
+      "decision": "Pending",
+      "reviewer": "",
+      "date": "",
+      "comments": "",
+      "corrected_text": "",
+      "candidate_digest": "e7868331fc5510f59120b91485689c949ff610491337861aab21c76975e6c21c",
+      "source_checksum": "ecdd7ea6ef58415848a0bca8f88854c23f52dcb830e9ce7eb42b4520f30db2fc"
+    },
+    "statute-288b-rounding": {
+      "decision": "Pending",
+      "reviewer": "",
+      "date": "",
+      "comments": "",
+      "corrected_text": "",
+      "candidate_digest": "1f972d8d75c607d16cf4a4e10015b6cb61c9c0c5dc257014aa8784f591079187",
+      "source_checksum": "ecdd7ea6ef58415848a0bca8f88854c23f52dcb830e9ce7eb42b4520f30db2fc"
+    },
+    "statute-87a-marginal-relief": {
+      "decision": "Pending",
+      "reviewer": "",
+      "date": "",
+      "comments": "",
+      "corrected_text": "",
+      "candidate_digest": "ffb230a8fc998e37a968842ef44024f19bf246df416b0b505a569e41a321d78c",
+      "source_checksum": "ecdd7ea6ef58415848a0bca8f88854c23f52dcb830e9ce7eb42b4520f30db2fc"
+    }
+  }
+}

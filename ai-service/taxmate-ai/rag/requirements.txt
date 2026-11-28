@@ -1,0 +1,4 @@
+sentence-transformers==3.4.1
+beautifulsoup4==4.13.4
+pypdfium2==5.13.0
+psycopg[binary]>=3.2,<4

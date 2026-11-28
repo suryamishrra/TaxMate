@@ -1,0 +1,25 @@
+<div class="page">
+  <header><a routerLink="/dashboard">← Dashboard</a><button type="button" (click)="logout()">Log out</button></header>
+  <main>
+    <h1>Taxpayer profile</h1>
+    <p>Manage the information associated with your account.</p>
+    @if (loading) { <p role="status">Loading your profile…</p> }
+    @else {
+      @if (!exists && !error) { <p class="notice">You have not created a profile yet. Enter your details below.</p> }
+      @if (error) { <p class="error" role="alert">{{error}}</p> }
+      @if (success) { <p class="success" role="status">{{success}}</p> }
+      @if (!loaded) { <button type="button" (click)="load()">Try again</button> }
+      @if (loaded) { <form #profileForm="ngForm" (ngSubmit)="save()">
+        <label>Full name <span>*</span><input name="fullName" [(ngModel)]="profile.fullName" required maxlength="120" #name="ngModel">@if(name.invalid && name.touched){<small>Enter your full name.</small>}</label>
+        <label>PAN<input name="pan" [(ngModel)]="profile.pan" pattern="[A-Za-z]{5}[0-9]{4}[A-Za-z]" maxlength="10" #pan="ngModel">@if(pan.invalid && pan.touched){<small>Use the format ABCDE1234F.</small>}</label>
+        <label>Date of birth<input name="dateOfBirth" [(ngModel)]="profile.dateOfBirth" type="date" [max]="today"></label>
+        <label>Taxpayer type<input name="taxpayerType" [(ngModel)]="profile.taxpayerType" maxlength="40"></label>
+        <label>Residential status<input name="residentialStatus" [(ngModel)]="profile.residentialStatus" maxlength="50"></label>
+        <label>Occupation<input name="occupation" [(ngModel)]="profile.occupation" maxlength="80"></label>
+        <label>Income type<input name="incomeType" [(ngModel)]="profile.incomeType" maxlength="80"></label>
+        <label>Phone<input name="phone" [(ngModel)]="profile.phone" pattern="[0-9+ -]{7,20}" maxlength="20" #phone="ngModel">@if(phone.invalid && phone.touched){<small>Enter a valid phone number.</small>}</label>
+        <button type="submit" [disabled]="profileForm.invalid || saving">{{saving ? 'Saving…' : 'Save profile'}}</button>
+      </form> }
+    }
+  </main>
+</div>

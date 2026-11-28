@@ -1,0 +1,1 @@
+case_id,question,financial_year,assessment_year,taxpayer_scope,expected_intent,expected_behavior,expected_evidence_ids,observed_behavior,observed_evidence_ids,intent_pass,retrieval_pass,sufficiency_pass,factual_pass,citation_pass,abstention_pass,privacy_access_pass,notes,evaluator_identifier,review_date

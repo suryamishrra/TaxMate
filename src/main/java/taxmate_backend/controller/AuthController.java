@@ -1,0 +1,2 @@
+package taxmate_backend.controller; import jakarta.validation.Valid;import org.springframework.web.bind.annotation.*;import taxmate_backend.dto.AuthDtos.*;import taxmate_backend.service.UserService;
+@RestController @RequestMapping("/api/auth") public class AuthController {final UserService service;public AuthController(UserService s){service=s;}@PostMapping("/register") public AuthResponse register(@Valid @RequestBody RegisterRequest r){return service.register(r);}@PostMapping("/login") public AuthResponse login(@Valid @RequestBody LoginRequest r){return service.login(r);}}

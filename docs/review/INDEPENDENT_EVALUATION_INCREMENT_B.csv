@@ -1,0 +1,1 @@
+case_id,question,financial_year,assessment_year,taxpayer_context,category,expected_behavior,expected_evidence_ids,observed_status,observed_evidence_ids,claim_support,conditions_complete,citation_valid,abstention_correct,latency_ms,pass_fail,evaluator_identifier,review_date,notes

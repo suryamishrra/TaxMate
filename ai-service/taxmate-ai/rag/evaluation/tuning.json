@@ -1,0 +1,12 @@
+[
+ {"id":"T01","question":"What is the section 80C deduction limit?","expected_literal":"80c"},
+ {"id":"T02","question":"What is rebate under section 87A?","expected_literal":"87a"},
+ {"id":"T03","question":"What are old regime income tax slab rates?","expected_literal":"regime"},
+ {"id":"T04","question":"What is health and education cess?","expected_literal":"cess"},
+ {"id":"T05","question":"How much surcharge applies to high income?","expected_literal":"surcharge"},
+ {"id":"T06","question":"What is the standard deduction on salary?","expected_literal":"standard deduction"},
+ {"id":"T07","question":"Who should file ITR-1?","expected_literal":"itr-1"},
+ {"id":"T08","question":"What is advance tax?","expected_literal":"advance tax"},
+ {"id":"T09","question":"How is tax deducted at source reported?","expected_literal":"tds"},
+ {"id":"T10","question":"What is section 80D?","expected_literal":"80d"}
+]

@@ -1,0 +1,13 @@
+package taxmate_backend.entity;
+
+import jakarta.persistence.*;
+import java.time.Instant;
+
+@Entity public class TaxDocument {
+ @Id @GeneratedValue(strategy=GenerationType.IDENTITY) private Long id;
+ @ManyToOne(optional=false) private AppUser user; @Column(nullable=false) private String originalName; @Column(nullable=false) private String storedName; @Column(nullable=false) private String type; @Column(nullable=false) private String contentType; private long size; private Instant uploadedAt=Instant.now();
+ @Lob private String extractionJson; @Lob private String originalOcrJson; @Column(nullable=false) private String extractionStatus="UNREVIEWED"; private Instant extractionStartedAt; private Instant extractionHeartbeatAt; @Column(length=36) private String extractionAttemptId; @Column(length=200) private String extractionError; private Instant extractionCompletedAt; private Instant reviewedAt; private Instant approvedAt; private Instant rejectedAt;
+ protected TaxDocument(){} public TaxDocument(AppUser u,String o,String s,String t,String c,long z){user=u;originalName=o;storedName=s;type=t;contentType=c;size=z;}
+ public Long getId(){return id;} public AppUser getUser(){return user;} public String getOriginalName(){return originalName;} public String getStoredName(){return storedName;} public String getType(){return type;} public String getContentType(){return contentType;} public long getSize(){return size;} public Instant getUploadedAt(){return uploadedAt;} public String getExtractionJson(){return extractionJson;} public String getOriginalOcrJson(){return originalOcrJson;} public String getExtractionStatus(){return extractionStatus;} public Instant getExtractionStartedAt(){return extractionStartedAt;} public String getExtractionError(){return extractionError;} public Instant getExtractionCompletedAt(){return extractionCompletedAt;} public Instant getReviewedAt(){return reviewedAt;} public Instant getApprovedAt(){return approvedAt;} public Instant getRejectedAt(){return rejectedAt;}
+ public void markProcessing(){extractionStatus="PROCESSING";extractionStartedAt=Instant.now();} public void setExtraction(String normalized,String raw,String status){extractionJson=normalized;if(originalOcrJson==null)originalOcrJson=raw;extractionStatus=status;extractionCompletedAt=Instant.now();} public void markFailed(){extractionStatus="FAILED";extractionCompletedAt=Instant.now();} public void markReviewed(){extractionStatus="REVIEW_REQUIRED";reviewedAt=Instant.now();} public void markApproved(){extractionStatus="APPROVED";approvedAt=Instant.now();reviewedAt=Instant.now();} public void markRejected(){extractionStatus="REJECTED";rejectedAt=Instant.now();reviewedAt=Instant.now();}
+}

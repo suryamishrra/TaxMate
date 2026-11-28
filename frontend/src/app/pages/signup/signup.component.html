@@ -1,0 +1,57 @@
+<div class="signup-page">
+
+  <div class="signup-card">
+
+    <div class="brand">
+      <div class="logo">₹</div>
+      <div>
+        <strong>TaxMate</strong>
+        <small>Smart Tax Platform</small>
+      </div>
+    </div>
+
+    <h1>Create your account</h1>
+    <p class="subtitle">
+      Start managing your taxes smarter with TaxMate.
+    </p>
+
+    <form (ngSubmit)="signup()">
+
+      <label>Full Name</label>
+      <input
+        type="text"
+        name="fullName"
+        [(ngModel)]="fullName"
+        placeholder="Enter your full name"
+      />
+
+      <label>Email Address</label>
+      <input
+        type="email"
+        name="email"
+        [(ngModel)]="email"
+        placeholder="you@example.com"
+      />
+
+      <label>Password</label>
+      <input
+        type="password"
+        name="password"
+        [(ngModel)]="password"
+        placeholder="Create a password"
+      />
+
+      <button type="submit" [disabled]="loading">
+        {{ loading ? 'Creating Account...' : 'Create Account' }}
+      </button>
+
+    </form>
+
+    <p class="login-text">
+      Already have an account?
+      <a routerLink="/login">Login</a>
+    </p>
+
+  </div>
+
+</div>

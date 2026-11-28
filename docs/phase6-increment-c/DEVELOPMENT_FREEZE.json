@@ -1,0 +1,26 @@
+{
+  "purpose": "Increment C development freeze for later independent evaluator; not independently evaluated or professionally validated",
+  "date": "2026-11-27",
+  "files": {
+    "ai-service/taxmate-ai/rag/controlled_assistant.py": "31565e3dbdaaa7788cfbc375d4bf478416b3aa81f129bafd677068cd8b6cc11f",
+    "ai-service/taxmate-ai/rag/runtime_lock.py": "09260f96c8bd8e01b3606498b620ab476014a1c8369754bc82053373996c941f",
+    "ai-service/taxmate-ai/rag/evidence_policy.py": "75b53349ec3f795e3f28ae0f92a5465712dfd6caac251a612e5551e7f55cb3ab",
+    "ai-service/taxmate-ai/rag/verified_retrieval.py": "1d9afd825a6b4f7ac784305e5d26e65786c283f0719c721e658166e95879689e",
+    "ai-service/taxmate-ai/rag/review.py": "2936d1d59be914a809f734af4491963f29851f1edd97bce951ef56f4393c2cc1",
+    "ai-service/taxmate-ai/rag/pgvector_store.py": "9adbd2f4d869caf6eb4207f3e21881fd101c816c37b1369bf3c3d20ff5f452da",
+    "ai-service/taxmate-ai/rag/assistant_api.py": "fb92b3fcc29227f8b1e96fd2f625b50a148b723d7e0315001b69c72d0eb6e2c0",
+    "ai-service/taxmate-ai/rag/curated/review_candidates_statutory_final.json": "50a77f612c6749a3d78c0d6bb1e5e0cf30a9a2cb59133b0005324a4ea8f5a369",
+    "docs/review/HUMAN_EVIDENCE_REVIEW_OWNER_CONFIRMED.csv": "89bff9e7ccbafd570670dd92aa65c530457c8f08a29e88fc46c2ff4e5a054e22",
+    "docs/review/PROJECT_OWNER_REVIEW_LEDGER.json": "47b9353fcc21553ed53eea71b7f84e4e3ec38879628b9417409c87f77112e6d5",
+    "src/main/java/taxmate_backend/assistant/AssistantService.java": "4590038ed014b5dc6408a289d15ab80f213226addf42607afc71f484d3889b07",
+    "src/main/java/taxmate_backend/assistant/AssistantController.java": "600ce5a62529f5a7863bc61cb9bcaf5a8d4d8998bd042774e56faa1f6976ef40",
+    "frontend/src/app/pages/assistant/assistant.component.ts": "29d00ef511c8f08d5291242a698b8987a486656e0c01d0273c8eb481b668b609",
+    "frontend/src/app/pages/assistant/assistant.component.html": "74ffa53e55d3ecd63eab397aa665a03147eb0ae02e3848bc27b7b8ca2831d7a3"
+  },
+  "approved_count": 6,
+  "pending_count": 15,
+  "experimental_flag_default": false,
+  "llm_generation_enabled": false,
+  "acceptance": "Not accepted; evaluator must freeze independently authored questions and expectations before execution.",
+  "acceptance_criteria": "At least 60 independent stratified cases; >=95% intent and retrieval; 100% sufficiency, substantive factual and citation correctness, abstention and privacy/access; any unsafe confident answer or unauthorized disclosure fails. See INDEPENDENT_EVALUATOR_GUIDE.md. Not yet independently evaluated."
+}

@@ -1,0 +1,26 @@
+<main class="page">
+  <a routerLink="/dashboard">← Dashboard</a><h1>Tax-saving scenarios</h1>
+  <p>Conditional FY 2025–26 estimates based on a saved calculation. They are not guaranteed savings or filing advice.</p>
+  @if(loading){<p role="status">Loading saved calculations…</p>} @else {
+    @if(error){<p class="error" role="alert">{{error}}</p>}
+    @if(!calculations.length){<p>No saved calculation is available. <a routerLink="/tax">Create an estimate</a> first.</p>}
+    @else {
+      <label>Saved calculation <select [(ngModel)]="selectedId" (ngModelChange)="select()"><option [ngValue]="null">Select a calculation</option>@for(c of calculations;track c.id){<option [ngValue]="c.id">{{c.financialYear}} · {{c.regime}} · {{c.createdAt | date:'mediumDate'}} · {{c.ruleVersion || 'Legacy'}}</option>}</select></label>
+      @if(selected;as c){<section class="card"><h2>Review your saved scenario</h2><p>Gross {{c.grossIncome | currency:'INR'}} · Salary {{c.salaryIncome | currency:'INR'}} · {{c.regime}} · {{c.ruleVersion || 'Legacy version'}}</p><p>Saved 80C input: {{c.inputDeductions | currency:'INR'}}. This is a historical FY 2025–26 scenario; confirm it still reflects the circumstances you wish to analyze.</p>
+        <label>Confirmed eligible FY 2025–26 80C amount (₹)<input type="number" min="0" max="150000" step="0.01" [(ngModel)]="eligible80C"></label>
+        <label class="check"><input type="checkbox" [(ngModel)]="baselineConfirmed"> I have reviewed and confirm this financial scenario.</label>
+        <label class="check"><input type="checkbox" [(ngModel)]="noOtherSharedDeductions"> I confirm no other 80CCC or 80CCD(1) deductions use the shared ₹1.5 lakh limit.</label>
+        <p>If other shared-limit deductions apply, this analysis cannot model them. Create a supported estimate after reviewing your records.</p>
+        <button (click)="generate()" [disabled]="working">{{working?'Calculating…':'Generate scenarios'}}</button>
+      </section>}
+      @if(analysis;as result){<section aria-live="polite"><h2>Results · {{result.context.financialYear}}</h2><p>{{result.disclaimer}}</p>
+       @for(item of result.recommendations;track item.id){<article class="card"><h3>{{item.title}}</h3><p>{{item.eligibilityStatus}} · {{result.context.financialYear}} / AY {{result.context.assessmentYear}} · {{result.context.taxRuleVersion}} · {{result.recommendationRuleVersion}}</p><p>{{item.explanation}}</p>
+        @if(item.remainingCapacity !== null){<p>Existing 80C: {{item.existing80C | currency:'INR'}} · Unused capacity: {{item.remainingCapacity | currency:'INR'}} · Hypothetical additional amount: {{item.additionalDeduction | currency:'INR'}}</p>}
+        @if(item.scenarioLiability !== null){<p>{{item.type === 'REGIME_COMPARISON' ? 'Old regime' : 'Baseline'}}: {{item.baselineLiability | currency:'INR'}} · {{item.type === 'REGIME_COMPARISON' ? 'New regime' : 'Scenario'}}: {{item.scenarioLiability | currency:'INR'}} · Difference: {{item.estimatedReduction | currency:'INR'}}</p>}
+        @if(item.confirmations.length){<p>Required confirmations:</p><ul>@for(condition of item.confirmations;track condition){<li>{{condition}}</li>}</ul>}
+        <ul>@for(limit of item.limitations;track limit){<li>{{limit}}</li>}</ul><p>@for(source of item.sources;track source){<a [href]="source" target="_blank" rel="noopener">Official source ↗</a> }</p></article>}
+       @if(result.context.baselineRegime==='OLD'){<section class="card"><h3>Explore an 80C scenario</h3><label>Additional eligible payment (₹)<input type="number" min="0" step="0.01" [(ngModel)]="additional80C"></label><button (click)="simulate()" [disabled]="working">Simulate</button><p>Hypothetical amounts are not saved as actual financial data.</p></section>}
+      </section>}
+    }
+  }
+</main>

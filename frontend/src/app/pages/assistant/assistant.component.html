@@ -1,0 +1,31 @@
+<main class="page">
+  <a routerLink="/dashboard">← Dashboard</a><button class="logout" (click)="logout()">Log out</button>
+  <h1>AI assistant</h1>
+  <p>Experimental evidence responses, when enabled, use project-owner-reviewed sources and are not independently professionally validated tax advice. LLM-generated tax answers remain disabled. Questions go to the local assistant service; no saved calculation data is sent with them.</p>
+  <p role="status">{{capabilities ? (capabilities.generationAvailable ? 'Answer generation available' : 'Tax-answer generation disabled') : 'Checking availability…'}}</p>
+  @if(capabilities){<p>Knowledge index: {{capabilities.retrievalAvailability}} · Approved evidence: {{capabilities.approvedEvidenceAvailable === null ? 'unknown' : (capabilities.approvedEvidenceAvailable ? 'available' : 'none')}} · Provider configuration: {{capabilities.providerConfiguration}}</p>}
+  <p>Try: “How do I calculate tax?” or “Where are my tax-saving scenarios?”</p>
+  <p>Experimental evidence is rechecked every 5 seconds while visible; a failed check clears it. Background tabs clear displayed evidence. Network or browser scheduling can delay refresh.</p>
+  <div class="conversation" aria-live="polite">
+    @for(message of messages;track $index){<article [class.user]="message.role==='user'"><strong>{{message.role==='user'?'You':'Application status'}}</strong><p>{{message.text}}</p>
+      @if(message.navigation){<a [routerLink]="message.navigation">Open page →</a>}
+      @for(citation of message.citations || [];track $index){<p>@if(safeCitation(citation.url)){<a [href]="citation.url" target="_blank" rel="noopener noreferrer">{{citation.title}}</a>}@else{<span>{{citation.title}}</span>} · {{citation.location}}</p>}
+    </article>}
+    @if(loading){<p role="status">Checking…</p>}
+  </div>
+  @if(error){<p role="alert">{{error}}</p>}
+  <label>Financial year <select [(ngModel)]="year"><option value="">Select a year</option><option value="FY_2024_25">FY 2024–25</option><option value="FY_2025_26">FY 2025–26</option><option value="FY_2026_27">FY 2026–27</option></select></label>
+  <label>Assessment year <select [(ngModel)]="assessmentYear"><option value="">Select a year</option><option value="2026-27">AY 2026–27</option></select></label>
+  <label>Topic (optional) <select [(ngModel)]="topic"><option value="">Recognize from question</option><option value="slabs">Old/new slabs</option><option value="old_standard_deduction">Old standard deduction</option><option value="new_standard_deduction">New standard deduction</option><option value="80c_shared_limit">80C shared limit</option><option value="basic_rebate">87A basic rebate</option><option value="cess">Health and education cess</option></select></label>
+  <label><input type="checkbox" [(ngModel)]="resident"> I am a resident individual.</label>
+  <label><input type="checkbox" [(ngModel)]="under60"> I am under 60.</label>
+  <label><input type="checkbox" [(ngModel)]="ordinaryIncomeOnly"> My question concerns ordinary slab-rate income only.</label>
+  <label>Question <textarea [(ngModel)]="question" maxlength="2000" rows="3"></textarea></label>
+  <button (click)="submit()" [disabled]="loading">Send</button> <button (click)="reset()">Reset conversation</button>
+  <section><h2>Saved calculation preview</h2><p>Deterministic saved data; never sent with your question.</p>
+  <label>Saved calculation <select [(ngModel)]="selectedId" (ngModelChange)="selectPreview()"><option [ngValue]="null">Select a calculation</option>@for(c of calculations;track c.id){<option [ngValue]="c.id">{{c.financialYear}} · {{c.regime}} · #{{c.id}}</option>}</select></label>
+  @if(preview;as p){<button (click)="showExplanation()">Show saved breakdown</button><p>{{p.financialYear}} · {{p.regime}} · {{p.ruleVersion || 'Legacy'}} · Gross {{p.grossIncome | currency:'INR'}} · Salary {{p.salaryIncome | currency:'INR'}} · Estimated tax {{p.estimatedTax | currency:'INR'}}</p>}
+  @if(explanation;as e){<div><p>Saved breakdown · {{e.financialYear}} · AY {{e.assessmentYear || 'unknown'}} · {{e.regime}} · {{e.ruleVersion || 'Legacy'}}</p><p>Taxable income {{e.calculation.taxableIncome | currency:'INR'}} · Tax before rebate {{e.calculation.taxBeforeRebate | currency:'INR'}} · Rebate {{e.calculation.rebate | currency:'INR'}} · Surcharge {{e.calculation.surcharge | currency:'INR'}} · Cess {{e.calculation.healthAndEducationCess | currency:'INR'}} · Estimated tax {{e.calculation.estimatedTax | currency:'INR'}}</p></div>}
+  </section>
+  <p><a routerLink="/tax">Tax calculator</a> · <a routerLink="/recommendations">Tax Saving</a> · <a routerLink="/documents">Documents</a></p>
+</main>

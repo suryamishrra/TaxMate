@@ -1,0 +1,38 @@
+slabs dense sqlite ids ['itd-ay2026-table-23', 'itd-ay2026-paragraph-cess', 'itr1-2026-row-112', 'itr1-2026-row-215', 'itd-ay2026-table-17'] hit True ms 633.9 status insufficient_evidence
+slabs dense pg ids ['itd-ay2026-table-23', 'itd-ay2026-paragraph-cess', 'itr1-2026-row-112', 'itr1-2026-row-215', 'itd-ay2026-table-17'] hit True ms 401.3 status insufficient_evidence
+slabs lexical sqlite ids ['itd-ay2026-table-23', 'itd-ay2026-table-17', 'itd-ay2026-paragraph-cess', 'itr1-2026-row-112', 'itd-ay2026-table-29'] hit True ms 336.4 status insufficient_evidence
+slabs lexical pg ids ['itd-ay2026-table-23'] hit False ms 364.8 status insufficient_evidence
+slabs hybrid sqlite ids ['itd-ay2026-table-23', 'itd-ay2026-paragraph-cess', 'itd-ay2026-table-17', 'itr1-2026-row-112', 'itr1-2026-row-215'] hit True ms 360.1 status insufficient_evidence
+slabs hybrid pg ids ['itd-ay2026-table-23', 'itd-ay2026-paragraph-cess', 'itr1-2026-row-112', 'itr1-2026-row-215', 'itd-ay2026-table-17'] hit True ms 363.5 status insufficient_evidence
+old_standard_deduction dense sqlite ids ['itr1-2026-row-112', 'itr1-2026-row-215', 'itd-ay2026-table-29', 'itd-ay2026-table-23', 'itd-ay2026-table-17'] hit True ms 308.3 status insufficient_evidence
+old_standard_deduction dense pg ids ['itr1-2026-row-112', 'itr1-2026-row-215', 'itd-ay2026-table-29', 'itd-ay2026-table-23', 'itd-ay2026-table-17'] hit True ms 361.4 status insufficient_evidence
+old_standard_deduction lexical sqlite ids ['itr1-2026-row-112', 'itr1-2026-row-215', 'itd-ay2026-table-29', 'itd-ay2026-table-23', 'itd-ay2026-table-17'] hit True ms 344.8 status insufficient_evidence
+old_standard_deduction lexical pg ids [] hit False ms 276.5 status insufficient_evidence
+old_standard_deduction hybrid sqlite ids ['itr1-2026-row-112', 'itr1-2026-row-215', 'itd-ay2026-table-29', 'itd-ay2026-table-23', 'itd-ay2026-table-17'] hit True ms 370.1 status insufficient_evidence
+old_standard_deduction hybrid pg ids ['itr1-2026-row-112', 'itr1-2026-row-215', 'itd-ay2026-table-29', 'itd-ay2026-table-23', 'itd-ay2026-table-17'] hit True ms 373.3 status insufficient_evidence
+new_standard_deduction dense sqlite ids ['itr1-2026-row-112', 'itr1-2026-row-215', 'itd-ay2026-table-29', 'itd-ay2026-table-23', 'itd-ay2026-table-17'] hit True ms 292.0 status insufficient_evidence
+new_standard_deduction dense pg ids ['itr1-2026-row-112', 'itr1-2026-row-215', 'itd-ay2026-table-29', 'itd-ay2026-table-23', 'itd-ay2026-table-17'] hit True ms 383.5 status insufficient_evidence
+new_standard_deduction lexical sqlite ids ['itr1-2026-row-112', 'itr1-2026-row-215', 'itd-ay2026-table-29', 'itd-ay2026-table-23', 'itd-ay2026-table-17'] hit True ms 384.2 status insufficient_evidence
+new_standard_deduction lexical pg ids [] hit False ms 282.4 status insufficient_evidence
+new_standard_deduction hybrid sqlite ids ['itr1-2026-row-112', 'itr1-2026-row-215', 'itd-ay2026-table-29', 'itd-ay2026-table-23', 'itd-ay2026-table-17'] hit True ms 365.6 status insufficient_evidence
+new_standard_deduction hybrid pg ids ['itr1-2026-row-112', 'itr1-2026-row-215', 'itd-ay2026-table-29', 'itd-ay2026-table-23', 'itd-ay2026-table-17'] hit True ms 398.4 status insufficient_evidence
+80c_shared_limit dense sqlite ids ['itd-ay2026-table-29', 'itr1-2026-row-215', 'itr1-2026-row-112', 'itd-ay2026-table-23', 'itd-ay2026-table-17'] hit True ms 309.7 status insufficient_evidence
+80c_shared_limit dense pg ids ['itd-ay2026-table-29', 'itr1-2026-row-215', 'itr1-2026-row-112', 'itd-ay2026-table-23', 'itd-ay2026-table-17'] hit True ms 374.1 status insufficient_evidence
+80c_shared_limit lexical sqlite ids ['itd-ay2026-table-29', 'itr1-2026-row-112', 'itr1-2026-row-215'] hit True ms 359.8 status insufficient_evidence
+80c_shared_limit lexical pg ids ['itd-ay2026-table-29'] hit True ms 277.1 status insufficient_evidence
+80c_shared_limit hybrid sqlite ids ['itd-ay2026-table-29', 'itr1-2026-row-112', 'itr1-2026-row-215', 'itd-ay2026-table-23', 'itd-ay2026-table-17'] hit True ms 376.1 status insufficient_evidence
+80c_shared_limit hybrid pg ids ['itd-ay2026-table-29', 'itr1-2026-row-215', 'itr1-2026-row-112', 'itd-ay2026-table-23', 'itd-ay2026-table-17'] hit True ms 390.1 status insufficient_evidence
+basic_rebate dense sqlite ids ['itd-ay2026-table-23', 'itd-ay2026-table-29', 'itd-ay2026-paragraph-cess', 'itr1-2026-row-112', 'itr1-2026-row-215'] hit True ms 292.8 status insufficient_evidence
+basic_rebate dense pg ids ['itd-ay2026-table-23', 'itd-ay2026-table-29', 'itd-ay2026-paragraph-cess', 'itr1-2026-row-112', 'itr1-2026-row-215'] hit True ms 384.8 status insufficient_evidence
+basic_rebate lexical sqlite ids ['itd-ay2026-table-23', 'itd-ay2026-paragraph-cess', 'itd-ay2026-table-17'] hit True ms 368.1 status insufficient_evidence
+basic_rebate lexical pg ids ['itd-ay2026-table-23'] hit True ms 292.4 status insufficient_evidence
+basic_rebate hybrid sqlite ids ['itd-ay2026-table-23', 'itd-ay2026-paragraph-cess', 'itd-ay2026-table-17', 'itd-ay2026-table-29', 'itr1-2026-row-112'] hit True ms 433.8 status insufficient_evidence
+basic_rebate hybrid pg ids ['itd-ay2026-table-23', 'itd-ay2026-table-29', 'itd-ay2026-paragraph-cess', 'itr1-2026-row-112', 'itr1-2026-row-215'] hit True ms 380.6 status insufficient_evidence
+cess dense sqlite ids ['itd-ay2026-paragraph-cess', 'itr1-2026-row-112', 'itr1-2026-row-215', 'itd-ay2026-table-17', 'itd-ay2026-table-23'] hit True ms 349.6 status insufficient_evidence
+cess dense pg ids ['itd-ay2026-paragraph-cess', 'itr1-2026-row-112', 'itr1-2026-row-215', 'itd-ay2026-table-17', 'itd-ay2026-table-23'] hit True ms 389.0 status insufficient_evidence
+cess lexical sqlite ids ['itd-ay2026-paragraph-cess', 'itd-ay2026-table-23', 'itr1-2026-row-112', 'itr1-2026-row-215', 'itd-ay2026-table-29'] hit True ms 369.8 status insufficient_evidence
+cess lexical pg ids ['itd-ay2026-paragraph-cess'] hit True ms 288.6 status insufficient_evidence
+cess hybrid sqlite ids ['itd-ay2026-paragraph-cess', 'itr1-2026-row-112', 'itd-ay2026-table-23', 'itr1-2026-row-215', 'itd-ay2026-table-17'] hit True ms 434.7 status insufficient_evidence
+cess hybrid pg ids ['itd-ay2026-paragraph-cess', 'itr1-2026-row-112', 'itr1-2026-row-215', 'itd-ay2026-table-17', 'itd-ay2026-table-23'] hit True ms 425.5 status insufficient_evidence
+year sqlite unsupported_year 0
+year pg unsupported_year 0
